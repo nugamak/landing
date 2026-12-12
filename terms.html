@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terms of Service — OTCHive</title>
+<title>Draft · Terms of Service — OTCHive</title>
 <meta name="description" content="OTCHive Terms of Service — non-custodial escrow infrastructure for TON. Open Beta.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.otchive.com/terms">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600&display=swap" rel="stylesheet">
@@ -59,16 +59,16 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Legal</p>
+  <p class="eyebrow">Open Beta · Draft</p>
   <h1 class="doc">Terms of Service</h1>
-  <p class="meta">Effective date: <strong>[EFFECTIVE DATE]</strong> · Version 1.0 · Open Beta</p>
+  <p class="meta" role="note"><strong>Draft under review.</strong> Confirmation of the operator, effective date and governing jurisdiction is pending. This draft has no approved effective date.</p>
 
   <div class="callout" role="note">
     <div class="ct">Non-custodial — read first</div>
-    <p>OTCHive never takes custody of your funds. Escrowed value is held by a smart contract on the TON blockchain, controlled by the contract's own rules — not by OTCHive. We cannot move, freeze, or seize your funds; our only on-chain power is to resolve a dispute or trigger a deadline refund as the platform address. You control your wallet and your keys. On-chain transactions are final and irreversible.</p>
+    <p>You control your wallet and keys. A funded TON contract holds the escrow balance. Its code sets the client’s rights and the platform’s powers, including dispute resolution. Read the <a href="#escrow">version-specific rules</a> before signing.</p>
   </div>
 
-  <p class="lead">These Terms of Service ("Terms") govern your use of OTCHive — a non-custodial escrow service for the TON blockchain, delivered as a Telegram Mini App and related websites and bots (the "Service"), operated by [LEGAL ENTITY NAME] ("OTCHive", "we", "us"). By using the Service you agree to these Terms. If you do not agree, do not use the Service.</p>
+  <p class="lead">These draft Terms of Service ("Terms") describe OTCHive — a non-custodial escrow service for the TON blockchain, delivered as a Telegram Mini App and related websites and bots (the "Service"). The operator is referred to as “we” or “us” in this draft.</p>
 
   <nav class="toc" aria-label="Contents">
     <div class="tt">Contents</div>
@@ -113,21 +113,22 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 
   <section class="s" id="escrow">
     <h2><span class="n">4</span> How escrow works</h2>
-    <p>Each deal is its own smart contract on TON. The lifecycle is enforced on-chain:</p>
+    <p><strong>Technical notes · v1.2 · draft.</strong> These notes describe the reviewed v1.2 contract code. Older contracts may behave differently. Confirm the contract version for your deal or milestone before relying on these rules.</p>
     <ul>
       <li><strong>Funding.</strong> The client deploys and funds the contract from their own wallet with the agreed amount (shown as GRAM on TON at the payment step).</li>
       <li><strong>Delivery.</strong> The executor marks work started, then submits the work on-chain.</li>
-      <li><strong>Acceptance.</strong> Only after work is submitted can the client accept. On acceptance the contract pays the executor the amount minus the platform commission, sends the commission to the platform address, and returns any remainder to the client.</li>
+      <li><strong>Acceptance.</strong> Only the client can use AcceptWork, and only while submitted work is awaiting acceptance. On acceptance the contract pays the executor the amount minus the platform commission, sends the commission to the platform address, and returns any remainder to the client.</li>
       <li><strong>Revision.</strong> The client may request a limited number of revisions before accepting.</li>
-      <li><strong>Refund.</strong> If no accepted work exists, funds can be returned to the client after the deadline (or by the platform).</li>
-      <li><strong>Dispute.</strong> Either party may open a dispute; the platform then resolves it on-chain in favour of the client, the executor, or a split.</li>
+      <li><strong>Client refund.</strong> The client can request a deadline refund only after the deadline has passed and only if the executor has never submitted work on-chain. The first SubmitWork prevents this unilateral refund, even after a revision request.</li>
+      <li><strong>Platform refund.</strong> For the platform address, RefundAfterDeadline has no deadline or first-submission restriction. For both roles, the contract must be funded, unpaid and in the locked, in-progress or revision state. The refund goes to the client.</li>
+      <li><strong>Resolution.</strong> Either party can raise a dispute under the contract’s rules. Only the platform address can send ResolveDispute. It can select the client, the executor or a split. The code permits this for funded, unpaid deals in the disputed, locked, in-progress, work-submitted or revision states.</li>
     </ul>
     <p>For jobs split into milestones, each milestone is its own funded contract and is accepted independently.</p>
   </section>
 
   <section class="s" id="custody">
     <h2><span class="n">5</span> Non-custodial funds</h2>
-    <p><strong>OTCHive is non-custodial. We never hold a balance of your funds.</strong> Escrowed value sits in the per-deal smart contract until the contract's rules release it. OTCHive cannot withdraw your funds to itself, cannot reverse a completed on-chain payment, and cannot pay an executor on your behalf outside the contract. Our only on-chain abilities are to send a dispute resolution or a deadline refund instruction as the platform address. Because settlement is on-chain, <strong>transactions are irreversible</strong> — confirm every detail before you sign.</p>
+    <p>Escrow sits in the per-deal smart contract. The platform has the powers described in <a href="#escrow">section 4</a>. Only after completion, resolution, cancellation or expiry can the platform use WithdrawDust to transfer the remaining contract balance to the platform address. A contract status alone does not establish that a recipient received a transfer. Check the on-chain payment record. Completed on-chain transfers cannot be reversed.</p>
   </section>
 
   <section class="s" id="fees">
@@ -137,7 +138,7 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 
   <section class="s" id="premium">
     <h2><span class="n">7</span> Premium &amp; Boost</h2>
-    <p><strong>Premium</strong> is an optional paid subscription that lowers your commission tier and unlocks additional features. <strong>Boost</strong> is an optional paid promotion that increases a listing's visibility for a limited period. Prices are shown in the Service at the point of purchase and may be paid in GRAM on TON or, where offered, with Hive Points. Paid features are consumed when activated and, given their digital and on-chain nature, are generally non-refundable except where required by law.</p>
+    <p><strong>Premium</strong> is an optional paid subscription that lowers your commission tier and unlocks additional features. Daily limits on orders and bids depend on the active service configuration. <strong>Boost</strong> is an optional paid promotion that increases a listing's visibility for a limited period. Prices are shown in the Service at the point of purchase and may be paid in GRAM on TON or, where offered, with Hive Points. Paid features are consumed when activated and, given their digital and on-chain nature, are generally non-refundable except where required by law.</p>
   </section>
 
   <section class="s" id="points">
@@ -206,7 +207,7 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 
   <section class="s" id="law">
     <h2><span class="n">19</span> Governing law</h2>
-    <p>These Terms are governed by the laws of <strong>[JURISDICTION]</strong>, without regard to conflict-of-laws rules. The parties submit to the exclusive jurisdiction of the courts of [JURISDICTION], except where mandatory consumer-protection law gives you the right to bring proceedings elsewhere.</p>
+    <p>The governing law and forum for disputes remain subject to review. This draft does not identify a jurisdiction.</p>
   </section>
 
   <section class="s" id="contact">
@@ -219,12 +220,12 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
   <p class="tag">OTCHive is not a marketplace. It is an escrow primitive for TON.</p>
   <div class="fl">
     <a href="/">Home</a>
-    <a href="/terms">Terms</a>
-    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms (draft)</a>
+    <a href="/privacy">Privacy (draft)</a>
     <a href="https://t.me/OTCHiveBot" target="_blank" rel="noopener">Telegram</a>
     <a href="mailto:info@otchive.com">Contact</a>
   </div>
-  <p>© <span id="yr"></span> [LEGAL ENTITY NAME]. All rights reserved. Non-custodial escrow infrastructure for TON.</p>
+  <p>© <span id="yr"></span> OTCHive. Non-custodial escrow infrastructure for TON.</p>
 </footer>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
