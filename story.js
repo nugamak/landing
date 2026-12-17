@@ -15,7 +15,8 @@ function position(el){
  return {x,y,w:el.offsetWidth,h:el.offsetHeight}
 }
 const lastIndex=sections.length-1, two=n=>String(n).padStart(2,'0');
-const slideList=all('#briefing .brief'),briefing=$('#briefing'),cover=$('.cover'),large=$('#large');
+const slideList=all('#briefing img'),briefing=$('#briefing'),cover=$('.cover'),large=$('#large');
+const slideFrame=$('.big-slide'),zoomButton=$('#zoomSlide'),slideAlts=slideList.map(img=>img.alt);
 let hashTimer=0,activeUntil=0;
 function refreshAnchor(){
  clearTimeout(hashTimer);
@@ -299,10 +300,11 @@ function setLanguage(english){
  document.documentElement.lang=en?'en':'ru';
  language.textContent=words('EN','RU');
  language.ariaLabel=words('Switch to English','Переключить на русский');
+ slideList.forEach((img,i)=>img.alt=words(img.dataset.altRu,slideAlts[i]));
  for(const [el,eng] of texts)el.textContent=words(el.dataset.ru,eng);
  for(const [selector,ru,eng] of [
    ['#navToggle','Меню','Menu'],['.expand','Увеличить слайд','Enlarge slide'],['#large','Презентация OTCHive','OTCHive presentation'],
-   ['.close','Закрыть','Close'],['[data-dir="-1"]','Предыдущий слайд','Previous slide'],
+   ['#zoomSlide','Масштаб слайда','Zoom slide'],['.close','Закрыть','Close'],['[data-dir="-1"]','Предыдущий слайд','Previous slide'],
    ['[data-dir="1"]','Следующий слайд','Next slide'],['.price-tabs','Тарифы','Plans']
  ])for(const el of all(selector))el.ariaLabel=words(ru,eng);
  current=-1;label();measure()
@@ -353,7 +355,7 @@ function select(key,n,animate=true){
   all('.people a').forEach((el,i)=>el.classList.toggle('picked',i===n))
  }else if(key==='deck'){
   slideList.forEach((slide,i)=>slide.hidden=i!==n);
-  if(large.open)$('.big-slide').scrollTop=0;
+  if(large.open)zoomSlide(false);
   all('.page-no').forEach(el=>el.textContent=two(n+1)+' / '+slideList.length);
   all('.pips i').forEach((el,i)=>el.classList.toggle('on',i===n))
  }
@@ -373,17 +375,47 @@ for(const event of ['pointerenter','focus','pointerleave','blur']){
 }
 function turn(dir){stop(false);select('deck',(selected.deck+dir+slideList.length)%slideList.length)}
 all('[data-dir]').forEach(el=>el.onclick=()=>turn(Number(el.dataset.dir)));
-let swiped=0,beginX=0;
-$('.book').addEventListener('touchstart',e=>beginX=e.touches[0].clientX,{passive:true});
-$('.book').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-beginX;if(Math.abs(d)>42){turn(-Math.sign(d));swiped=Date.now()}},{passive:true});
+function zoomSlide(on){
+ slideFrame.classList.toggle('zoomed',on);
+ zoomButton.setAttribute('aria-pressed',String(on));
+ if(on)slideFrame.tabIndex=0;else slideFrame.removeAttribute('tabindex');
+ slideFrame.scrollTo(0,0)
+}
+zoomButton.onclick=()=>zoomSlide(!slideFrame.classList.contains('zoomed'));
+for(const frame of [cover,slideFrame]){
+ let start=null,started=0;
+ frame.addEventListener('touchstart',e=>{
+  started=e.timeStamp;
+  start=e.touches.length===1&&!frame.classList.contains('zoomed')?e.touches[0]:null
+ },{passive:true});
+ frame.addEventListener('touchcancel',()=>start=null,{passive:true});
+ frame.addEventListener('touchend',e=>{
+  if(!start)return;
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4){
+   if(e.cancelable)e.preventDefault();
+   turn(-Math.sign(dx))
+  }else if(frame===cover&&Math.hypot(dx,dy)<10&&e.timeStamp-started<500){
+   // A quick tap after a swipe may not generate a click on touch devices.
+   if(e.cancelable)e.preventDefault();
+   cover.click()
+  }
+ })
+}
+cover.onclick=()=>{
+ if(large.open)return;
+ $('.expand').focus({preventScroll:true});
+ $('.expand').click()
+};
 $('.expand').onclick=()=>{
- if(Date.now()-swiped<=500)return;
  stop(false);
  cover.style.setProperty('--brief-height',cover.offsetHeight+'px');
- $('.big-slide').append(briefing);
+ slideFrame.append(briefing);
  large.showModal()
 };
 large.addEventListener('close',()=>{
+ zoomSlide(false);
  cover.prepend(briefing);
  measure()
 });
@@ -419,7 +451,7 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!mobile){pmx=e.cl
 document.addEventListener('pointerleave',()=>{pmx=pmy=0;if(spots?.[current]?.hover)resumeFlight()});
 for(const event of ['wheel','touchstart','keydown'])addEventListener(event,e=>{
  if(e.type==='wheel'||!tour.contains(e.target))stop(false);
- if(e.type==='keydown'&&!e.target.closest('input,textarea,select')&&(current===8||large.open)&&['ArrowLeft','ArrowRight'].includes(e.key))turn(e.key==='ArrowRight'?1:-1)
+ if(e.type==='keydown'&&e.target!==slideFrame&&!e.target.closest('input,textarea,select')&&(current===8||large.open)&&['ArrowLeft','ArrowRight'].includes(e.key))turn(e.key==='ArrowRight'?1:-1)
 },{passive:true});
 addEventListener('scroll',()=>{
  scrollUI();resumeFlight();
