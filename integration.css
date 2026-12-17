@@ -1,0 +1,233 @@
+/* Site navigation and investor dialog shared by the two languages. */
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 14px;
+  color: #141417;
+  background: #ffe1ac;
+  border-radius: 12px;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none }
+section[tabindex="-1"]:focus, main:focus { outline: none }
+#navToggle { display: none }
+@media (min-width: 1171px) {
+  #navPanel :is([href="#trust"],[href="#fees"],[href="#telegram"],[href="#cta"]) { display: none }
+}
+@media (max-width: 1170px) {
+  #navToggle { display: grid; place-items: center }
+  #navToggle svg { width: 23px; stroke: currentColor; fill: none; stroke-width: 1.8 }
+  #navPanel {
+    display: none;
+    left: auto;
+    right: var(--edge);
+    top: var(--top);
+    transform: none;
+    width: min(320px, 90vw);
+    max-height: calc(100dvh - var(--top) - 16px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #eabb7c4a;
+    background: #141417;
+    box-shadow: 0 16px 70px #000b;
+    gap: 0;
+  }
+  #navPanel.expanded { display: grid }
+  #navPanel a { display: block; min-height: 44px; padding: 13px 15px; font-size: 15px }
+  #navPanel a:focus-visible { outline-offset: -2px }
+}
+@media (max-width: 480px) {
+  .telegram { width: 40px; height: 40px; justify-content: center; padding: 0 }
+  .telegram span { display: none }
+}
+.legal {
+  display: flex;
+  gap: 0 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13px;
+  margin-top: 6px;
+  color: #d3c8b9;
+}
+.legal a { padding-block: 7px }
+.legal a:hover { color: var(--a) }
+#inquiry {
+  width: min(94vw, 490px);
+  max-height: calc(100dvh - 28px);
+  padding: 26px clamp(18px, 5vw, 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#inquiry h2 { font-size: 24px; letter-spacing: -.035em; padding-right: 44px; margin: 0 0 20px }
+#inquiry label { display: block; margin: 14px 0 6px; font-size: 14px; color: #eee2d0 }
+#inquiry :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  color: #fff;
+  background: #0c0c0f;
+  border: 1px solid #917952;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+#inquiry :focus-visible { outline: 2px solid #ffe1ac; outline-offset: 3px }
+#inquiry p { margin: 12px 0 16px; font-size: 14px; line-height: 1.5; color: #ddd5cb }
+#inquiry #mError { color: #ffbba0 }
+#inquiry #mSuccess { font-size: 16px }
+#inquiry a { text-decoration: underline; text-underline-offset: 3px }
+#mBtn {
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #211608;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #ffe2af, #df9946);
+}
+#mBtn:disabled { color: #e2d3bb; background: #37312b; cursor: default }
+@media (max-width: 440px) {
+  .contact { margin-top: 14px }
+  .legal { margin: 3px auto 0; gap: 0 12px; max-width: 330px }
+  #cta .invitation { padding-top: clamp(110px, 17svh, 170px) }
+}
+
+/* One set of original slides for the page and the dialog. */
+#deck .copy a { color: #ffcf84; text-decoration: underline; text-underline-offset: .17em }
+#deck .book, .big-slide { touch-action: pan-y pinch-zoom }
+.cover { cursor: zoom-in }
+#briefing { border-radius: 12px; overflow: hidden; background: #101013 }
+#briefing img { display: block; width: 100%; height: auto; object-fit: contain }
+#deck .book-nav { gap: clamp(8px, 2.4vw, 16px) }
+#deck .pips { min-width: 0 }
+.book-nav button, .page-no { flex: none }
+@media (forced-colors: active) {
+  .gold { background: none; color: CanvasText }
+  button[aria-pressed=true], #navPanel a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  :is(.ranks,.price-tabs,.steps) [aria-pressed=true] { border-color: Highlight }
+}
+#large { width:min(95vw, 1222px); max-height:94dvh; padding: 10px; overflow: auto; overscroll-behavior:contain }
+.big-slide { max-height: calc(94dvh - 90px); overflow: auto; overscroll-behavior: contain }
+.big-slide:not(.zoomed) img { max-height: calc(94dvh - 90px) }
+.big-slide.zoomed { touch-action: pan-x pan-y pinch-zoom }
+.big-slide.zoomed #briefing { width: max(160%, min(1200px, 260vw)) }
+#zoomSlide[aria-pressed=true] .plus { display: none }
+#large .book-nav { margin: 10px auto 0; gap: clamp(6px, 2.6vw, 16px) }
+@media (max-width:900px) {
+  #deck .book { margin-top:clamp(110px, 16svh, 170px) }
+}
+@media (max-height: 460px) {
+  #deck .book { margin-top: 85px }
+  #cta .invitation { padding-top: 70px }
+}
+/* A short landscape viewport has room for the cover beside the heading. */
+@media (min-width: 540px) and (max-height: 640px) and (orientation: landscape) {
+  #deck { padding-block: 62px 46px }
+  #deck .split { max-width: 1100px; grid-template-columns: 44% 52% }
+  #deck h2 { font-size: clamp(22px, 3.2vw, 36px) }
+  #deck .copy { font-size: clamp(14px, 1.65vw, 17px); margin-top: 12px }
+  #deck .book { width: min(100%, clamp(218px, 148svh - 270px, 475px)); margin: 11svh auto 0 }
+  #deck .book-nav { margin-top: 7px; gap: 9px }
+  #deck .pips { display: none }
+}
+@media (min-width: 540px) and (max-height: 360px) {
+  #deck { padding-block: 61px 63px }
+  #deck .book { width: 205px; margin-top: 7svh }
+  #deck .book-nav { margin-top: 4px; gap: 6px }
+}
+/* Keep the card's footprint while the dialog displays the slides. */
+body:has(#large[open]) .cover { min-height: var(--brief-height) }
+/* Keep the CTA group clear of the fixed navigation on short phones. */
+@media (max-width:440px) and (max-height:640px) {
+  #cta .overline { display:none }
+  #cta .copy { margin-top: 8px; line-height: 1.35 }
+  #cta .invitation { padding-top: 14.5svh }
+  #cta .ctabs { gap:8px }
+  #cta .ctabs>a { min-height:46px!important; height:46px!important }
+  #cta .contact { margin-top:9px }
+  #cta .legal { margin-top:0; font-size:12px; column-gap:9px }
+  #cta .legal a { padding-block:5px }
+}
+@media (min-width:640px) and (max-height:500px) {
+  #cta .closure {
+    display:grid;
+    grid-template-columns: 48% 47%;
+    grid-template-rows: 1fr auto auto;
+    max-width:920px;
+    align-items:center;
+  }
+  #cta .invitation { display:contents }
+  #cta .ctabs { grid-area:1/2/4/3; margin-top:56px; gap:9px }
+  #cta .ctabs>a { min-height:46px!important; height:46px!important }
+  #cta h2 { font-size:clamp(21px,3vw,32px) }
+  #cta .copy { margin-top:11px }
+  #cta .contact, #cta .legal { text-align:left; justify-content:flex-start; margin-top:6px; font-size:12px }
+  #cta .contact a { padding-inline:0 }
+  #cta .legal a { padding-block:4px }
+}
+
+/* Keep focused controls clear of the fixed navigation on short screens. */
+main :is(a,button):focus-visible {
+  scroll-margin-block: calc(var(--top) + 10px) calc(76px + env(safe-area-inset-bottom));
+}
+@media (max-width: 370px) {
+  .pips i { width: 4px }
+  .page-no { white-space: nowrap }
+}
+@media (max-width: 440px) and (max-height: 740px) {
+  .screen-options { margin-top: 5px }
+  .phones { height: 34svh }
+  .people a { min-height: 60px }
+  .fgrid { gap: 8px }
+  .dial-block { padding-top: 74px; gap: 12px }
+  .ticket { margin-top: 15svh }
+  .quote p { min-height: 3em }
+  .bubbles { gap: 9px }
+  .bubbles > div { max-width: 100%; padding: 9px 13px }
+  .bubbles p { line-height: 1.4; margin-top: 4px }
+  #deck .book { margin-top: 13svh }
+  #deck .book-nav { margin-top: 9px }
+}
+@media (max-width: 440px) and (max-height: 620px) {
+  .section-title .copy { margin-top: 7px; line-height: 1.36 }
+  .fgrid { gap: 6px; margin-top: 76px }
+  .fcard { padding: 7px 12px; grid-template-columns: 22px 1fr; gap: 4px 8px }
+  .fcard .hex { grid-area: 1 / 1; width: 20px; height: 22px }
+  .fcard .hex svg { width: 13px; height: 13px }
+  .fcard p { grid-column: 1 / -1 }
+  .phones { margin-top: 66px; height: 32svh }
+  .steps { margin-top: 106px }
+  .explain { margin-top: 22px }
+  .dial-block { padding-top: 60px; gap: 8px }
+  .dial { width: 26svh }
+  .ranks button { padding-block: 6px }
+  .price-tabs { padding-top: 8px }
+  .ticket { margin-top: 14svh }
+  .stub { padding-block: 10px }
+  .stub:before { margin-top: -42px }
+  .quote { padding-block: 5px }
+  .quote strong { font-size: 68px }
+  .quote p { margin-top: 4px; font-size: 14px }
+  .people { margin-top: 71px }
+  .people a { min-height: 50px }
+  .initial { width: 37px }
+  .signal { width: 13svh; margin-block: 8px }
+  .bubbles > div { padding-block: 7px }
+  .bubbles p { line-height: 1.34 }
+  .research { margin-top: 7px }
+  #deck h2 { font-size: 24px; margin-top: 6px }
+  #deck .section-title .copy { margin-top: 4px; line-height: 1.28 }
+  #deck .book { margin-top: 11.5svh }
+  #deck .book-nav { margin-top: 6px }
+  #cta .invitation { padding-top: 13svh }
+  #cta .ctabs { gap: 6px }
+  #cta .contact { margin-top: 5px }
+}
