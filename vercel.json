@@ -1,4 +1,7 @@
 {
+  "git": {
+    "deploymentEnabled": { "codex/otchive-melli-preview": false }
+  },
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
