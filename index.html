@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090a0d">
-<title>OTCHive — Trustless Escrow Infrastructure for TON</title>
+<title>OTCHive — Escrow Infrastructure for TON</title>
 <link rel="canonical" href="https://www.otchive.com">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="description" content="OTCHive — Trustless escrow infrastructure for TON. Set up deals in Telegram, track work and settle payments through TON smart contracts.">
-<meta property="og:title" content="OTCHive — Trustless Escrow Infrastructure for TON">
-<meta property="og:description" content="Telegram-native escrow infrastructure for P2P crypto services on TON. Smart contract vault, Trust Score, an AI translator plus anti-scam checks.">
+<meta name="description" content="OTCHive — Escrow infrastructure for TON. Set up deals in Telegram, track work and settle payments through TON smart contracts.">
+<meta property="og:title" content="OTCHive — Escrow Infrastructure for TON">
+<meta property="og:description" content="Review escrow terms, Trust Score and dispute resolution for TON deals in Telegram.">
 <meta property="og:image" content="https://www.otchive.com/android-chrome-512x512.png">
 <meta property="og:url" content="https://www.otchive.com">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="OTCHive — Trustless Escrow Infrastructure for TON">
+<meta name="twitter:title" content="OTCHive — Escrow Infrastructure for TON">
 <meta name="twitter:description" content="Telegram-native escrow infrastructure for P2P crypto services. On-chain settlement and dispute resolution.">
 <meta name="twitter:image" content="https://www.otchive.com/android-chrome-512x512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.otchive.com/#organization","name":"OTCHive","url":"https://www.otchive.com","logo":"https://www.otchive.com/apple-touch-icon.png","email":"info@otchive.com","sameAs":["https://t.me/OTCHive"]},{"@type":"WebSite","@id":"https://www.otchive.com/#website","url":"https://www.otchive.com","name":"OTCHive","description":"OTCHive — Trustless escrow infrastructure for TON. Set up deals in Telegram, track work and settle payments through TON smart contracts.","publisher":{"@id":"https://www.otchive.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.otchive.com/#organization","name":"OTCHive","url":"https://www.otchive.com","logo":"https://www.otchive.com/apple-touch-icon.png","email":"info@otchive.com","sameAs":["https://t.me/OTCHive"]},{"@type":"WebSite","@id":"https://www.otchive.com/#website","url":"https://www.otchive.com","name":"OTCHive","description":"OTCHive — Escrow infrastructure for TON. Set up deals in Telegram, track work and settle payments through TON smart contracts.","publisher":{"@id":"https://www.otchive.com/#organization"}}]}</script>
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="interactions.css"><link rel="stylesheet" href="flight.css">
@@ -71,9 +71,9 @@
  <div class="body">
  <div class="hero-left">
    <div class="overline"><svg><use href="#ton"/></svg>TON Blockchain <i></i> Telegram Mini App</div>
-   <h1 class="htitle"><span data-k="ht2">Trustless Escrow</span><br><span data-ru="Инфраструктура">Infrastructure</span><br><span class="gold" data-ru="для TON.">for TON.</span></h1>
+   <h1 class="htitle"><span data-k="ht2">On-chain Escrow</span><br><span data-ru="Инфраструктура">Infrastructure</span><br><span class="gold" data-ru="для TON.">for TON.</span></h1>
    <div class="fly-space" aria-hidden="true"></div>
-   <p class="intro" data-ru="Некастодиальные, on-chain расчёты для Telegram-транзакций. Средства движутся по правилам смарт-контракта.">Non-custodial, on-chain settlement for Telegram-based transactions. Funds move by smart-contract rules.</p>
+   <p class="intro" data-ru="Смарт-контракт TON хранит оплату за работу. Платформа разбирает споры по правилам сделки.">A TON smart contract holds the payment. The platform resolves disputes under the rules of the deal.</p>
    <div class="hbtns"><a href="https://t.me/OTCHiveBot" class="btn-gold honey-launch" target="_blank" rel="noopener noreferrer"><svg><use href="#plane"/></svg><span data-ru="Открыть Mini App">Open Mini App</span></a>
    <a class="more" href="#screens"><span data-ru="Демо">View demo</span><svg><use href="#arr"/></svg></a></div>
  </div>
@@ -97,7 +97,7 @@
   <div class="section-title">
    <div class="overline" data-ru="Живой продукт">Live product</div>
    <h2><span data-ru="Готовый продукт.">Ready product.</span><br><span class="gold" data-ru="Не макет.">Not a mockup.</span></h2>
-   <div class="screen-options" aria-label="Mini App">
+   <div class="screen-options" role="group" aria-label="Mini App">
     <button data-phone="0">Trust Score</button><button data-phone="1" aria-pressed="true" data-ru="Биржа">Exchange</button><button data-phone="2" data-ru="Эскроу">Escrow</button>
    </div>
   </div>
@@ -144,7 +144,7 @@
 </section>
 <section id="fees">
  <div class="body split">
- <div class="section-title"><div class="overline" data-ru="Комиссии">Pricing</div><h2><span data-ru="Одна комиссия.">One fee.</span><br><span class="gold" data-ru="Без скрытых платежей.">No hidden fees.</span></h2></div>
+ <div class="section-title"><div class="overline" data-ru="Комиссии">Pricing</div><h2><span data-ru="Комиссия сделки.">Deal fee.</span><br><span class="gold" data-ru="Сборы сети отдельно.">Plus network fees.</span></h2></div>
  <div class="ticket">
   <div class="price-tabs rail" role="group" aria-label="Plans">
   <button data-action="rate" aria-pressed="false">Free</button><button data-action="rate" aria-pressed="true">Trust Score 8+</button><button data-action="rate" aria-pressed="false">Premium</button>
@@ -184,10 +184,74 @@
  <div class="body split">
  <div class="section-title"><div class="overline" >Investor Deck</div><h2><span data-ru="12 слайдов.">12 slides.</span><br><span class="gold" data-ru="Полная картина.">The full picture.</span></h2><p class="copy" data-ru="От проблемы доверия до устройства продукта и команды OTCHive.">From the trust problem to the product and the people behind OTCHive.</p></div>
  <div class="book">
- <button class="cover" aria-label="Enlarge slide"><img alt="OTCHive · 1 / 12" src="assets/slide-0.webp"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button>
+ <div class="cover">
+  <div id="briefing" aria-live="polite" aria-atomic="true">
+    <article class="brief">
+      <div class="brief-kicker"><span data-ru="OTCHive">OTCHive</span><b aria-hidden="true">01</b></div>
+      <h3 data-ru="Эскроу на TON">Escrow on TON</h3>
+      <p data-ru="Участники согласуют задачу в Telegram. Пока идёт работа, оплату хранит смарт-контракт TON.">Two people agree on a task in Telegram. A TON smart contract holds the payment while the work is in progress.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Проблема">The problem</span><b aria-hidden="true">02</b></div>
+      <h3 data-ru="Кто сделает первый шаг?">Who goes first?</h3>
+      <p data-ru="Заказчик хочет увидеть результат до оплаты. Исполнителю важно знать до начала работы, что деньги уже внесены.">A client wants to see the result before paying. An executor wants to know the money is there before starting.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Продукт">The product</span><b aria-hidden="true">03</b></div>
+      <h3 data-ru="Внутри Telegram">Inside Telegram</h3>
+      <p data-ru="Откройте Mini App, выберите задачу и согласуйте результат, цену и срок. Проверьте условия до оплаты.">Open the Mini App, review a task and agree on the result, price and deadline. Check the terms before funding.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Финансирование">Funding</span><b aria-hidden="true">04</b></div>
+      <h3 data-ru="Контракт сделки">A contract for the deal</h3>
+      <p data-ru="Заказчик вносит средства из кошелька. Обе стороны проверяют адрес, версию контракта и сумму в сети TON.">The client funds the contract from a wallet. Both parties should verify the address, version and amount on TON.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Репутация">Reputation</span><b aria-hidden="true">05</b></div>
+      <h3 data-ru="Trust Score">Trust Score</h3>
+      <p data-ru="Оценка от 0 до 10 учитывает активность и отзывы. Изучите также историю работ. Балл не гарантирует результат.">A score from 0 to 10 reflects activity and reviews. Check the work history as well. A score cannot guarantee delivery.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Сдача">Submission</span><b aria-hidden="true">06</b></div>
+      <h3 data-ru="Проверка работы">Review the work</h3>
+      <p data-ru="Исполнитель сдаёт результат. Заказчик принимает работу или просит доработку в пределах условий контракта.">The executor submits the result. The client can accept it or request revisions within the contract’s limits.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Споры · v1.2">Disputes · v1.2</span><b aria-hidden="true">07</b></div>
+      <h3 data-ru="Роль платформы">Platform authority</h3>
+      <p data-ru="В разрешённых состояниях платформа может вернуть средства заказчику или определить доли сторон. Правила зависят от версии.">The platform can initiate a refund to the client or decide how to split funds in eligible states. Check the rules for each version.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Сроки · v1.2">Deadlines · v1.2</span><b aria-hidden="true">08</b></div>
+      <h3 data-ru="Первая сдача">First submission matters</h3>
+      <p data-ru="Возврат по инициативе заказчика возможен после дедлайна до первой сдачи в сети. Доработка это право не возвращает.">A client can request a deadline refund only after expiry and before the first on-chain submission. A revision does not reset this rule.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Расчёты">Settlement</span><b aria-hidden="true">09</b></div>
+      <h3 data-ru="Выплата и комиссия">Where the fee goes</h3>
+      <p data-ru="После приёмки контракт отправляет выплату исполнителю и комиссию платформе. Сетевые сборы оплачиваются отдельно. Проверьте зачисление.">After acceptance, the contract sends the executor’s share and the platform fee. Network fees are separate. Check delivery on TON.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Проверка">Review</span><b aria-hidden="true">10</b></div>
+      <h3 data-ru="Условия сделки">What to verify</h3>
+      <p data-ru="Сверьте версию контракта, полномочия сторон и поступление средств. Для старых сделок могут действовать другие правила.">Review contract versions, dispute powers and payment delivery before relying on the service. Older deals can follow different rules.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Команда">Team</span><b aria-hidden="true">11</b></div>
+      <h3 data-ru="Команда OTCHive">Who builds OTCHive</h3>
+      <p data-ru="Основатели — Nugamak и Dmytro Kutsenko. Olena Tera отвечает за финансы и стратегию, Amir Bars — за продукт и рост.">Nugamak and Dmytro Kutsenko lead the founding team. Olena Tera focuses on finance and strategy, Amir Bars on product and growth.</p>
+    </article>
+    <article class="brief" hidden>
+      <div class="brief-kicker"><span data-ru="Контакты">Contact</span><b aria-hidden="true">12</b></div>
+      <h3 data-ru="Связаться с нами">Talk to the team</h3>
+      <p data-ru="Задайте вопрос о продукте или инвестициях через форму или напишите на info@otchive.com. Не сообщайте данные доступа к кошельку.">For product questions and investment discussions, use the contact form or write to info@otchive.com. Never share wallet credentials.</p>
+    </article>
+  </div>
+  <button type="button" class="expand" aria-haspopup="dialog" aria-controls="large" aria-label="Enlarge slide"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button>
+ </div>
  <div class="book-nav">
  <button data-dir="-1" aria-label="Previous slide"><svg><use href="#arr"/></svg></button>
- <div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="page-no" aria-live="polite">01 / 12</span>
+ <div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="page-no">01 / 12</span>
  <button data-dir="1" aria-label="Next slide"><svg><use href="#arr"/></svg></button>
  </div></div>
  </div>
@@ -197,7 +261,7 @@
  <div class="section-title"><div class="overline" >OTCHive</div><h2><span data-ru="Строй на TON.">Build on TON.</span><br><span class="gold" >Escrow Infrastructure.</span></h2><p class="copy" data-ru="Расчёты в Telegram через смарт-контракт TON.">Settle deals in Telegram through a TON smart contract.</p></div>
  <div class="invitation"><div class="ctabs">
  <a href="https://t.me/OTCHiveBot" class="btn-gold honey-launch" target="_blank" rel="noopener noreferrer"><svg><use href="#plane"/></svg><span data-ru="Открыть Mini App">Open Mini App</span></a>
- <a href="#inquiry" aria-haspopup="dialog" aria-controls="inquiry" class="btn-out honey-investor"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-ru="Стать инвестором">Become an Investor</span></a>
+ <a href="#inquiry" role="button" aria-haspopup="dialog" aria-controls="inquiry" class="btn-out honey-investor"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-ru="Стать инвестором">Become an Investor</span></a>
  <a href="/terms#escrow" target="_blank" rel="noopener noreferrer" class="btn-out honey-paper"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM8 12h8m-8 4h6M14 3v5h5"/></svg><span data-ru="Правила эскроу (EN)">Escrow rules (EN)</span></a></div>
  <div class="contact"><a href="https://t.me/OTCHive" target="_blank" rel="noopener noreferrer">@OTCHive</a> · <a href="mailto:info@otchive.com">info@otchive.com</a></div>
  <div class="legal">
@@ -209,7 +273,7 @@
  </div>
 </section>
 </main>
-<dialog id="large" aria-label="Investor Deck"><div class="big-slide"><img alt="OTCHive" src="assets/slide-0.webp"></div><div class="book-nav"><button data-dir="-1" aria-label="Previous slide"><svg><use href="#arr"/></svg></button><span class="page-no" aria-live="polite">01 / 12</span><button data-dir="1" aria-label="Next slide"><svg><use href="#arr"/></svg></button><button class="close" aria-label="Close">×</button></div></dialog>
+<dialog id="large" aria-label="Investor Deck" aria-describedby="briefing"><div class="big-slide"></div><div class="book-nav"><button data-dir="-1" aria-label="Previous slide"><svg><use href="#arr"/></svg></button><span class="page-no">01 / 12</span><button data-dir="1" aria-label="Next slide"><svg><use href="#arr"/></svg></button><button class="close" aria-label="Close">×</button></div></dialog>
 <dialog id="inquiry" aria-labelledby="mTitle">
  <button class="close" type="button" aria-label="Close">×</button>
  <h2 id="mTitle" data-ru="Стать инвестором">Become an Investor</h2>

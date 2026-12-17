@@ -96,3 +96,87 @@ section[tabindex="-1"]:focus, main:focus { outline: none }
   .legal { margin: 3px auto 0; gap: 0 12px; max-width: 330px }
   #cta .invitation { padding-top: clamp(110px, 17svh, 170px) }
 }
+
+/* Keep the same text and reading order in the compact and expanded views. */
+.cover { container-type: inline-size }
+#briefing { border-radius: 12px; overflow: hidden; background: #101013 }
+.brief:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: max(252px, 56.25cqw);
+  padding: clamp(18px, 6cqw, 56px);
+  text-align: left;
+  background:
+    linear-gradient(110deg, #0d0e10 7%, #151311ec 53%, #140e0596),
+    url("media/hive-env-poster.webp") right center / cover;
+}
+.brief-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  gap: 12px;
+  color: #ffcf84;
+  font-size: clamp(12px, 2.45cqw, 20px);
+  letter-spacing: .06em;
+  font-weight: 580;
+}
+.brief-kicker::after {
+  content: "";
+  order: 1;
+  flex-grow: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #ffce815c, transparent);
+}
+.brief-kicker b { order: 2; font-variant-numeric: tabular-nums }
+.brief h3 { margin: .68em 0 .4em; font-weight: 630; font-size: clamp(21px, 6cqw, 54px); line-height: 1.07; letter-spacing: -.035em }
+.brief p { color: #efe7db; font-size: clamp(14px, 3cqw, 26px); max-width: 39em; line-height: 1.48; margin: 0; overflow-wrap: anywhere }
+.cover .brief { padding-bottom: max(51px, 7cqw) }
+.cover .expand { position: absolute; inset: 0; width: 100%; border-radius: inherit; cursor: zoom-in }
+.expand span { pointer-events: none }
+#large { width:min(94vw, 1024px); max-height:94dvh; padding: 10px; overflow: auto; overscroll-behavior:contain }
+.big-slide { container-type: inline-size; max-height: calc(94dvh - 100px); overflow: auto }
+.big-slide .brief { min-height: min(56.25cqw, 65dvh); padding: clamp(18px,6cqw,70px) }
+.big-slide .brief p { font-size: clamp(17px, 3cqw, 28px) }
+.big-slide .brief h3 { font-size: clamp(27px, 6cqw, 56px) }
+#large .book-nav { margin: 10px auto 0 }
+@media (max-width:900px) {
+  #deck .book { margin-top:clamp(110px, 16svh, 170px) }
+  .cover .brief { min-height: 264px }
+}
+@media (max-height: 460px) {
+  #deck .book { margin-top: 85px }
+  #cta .invitation { padding-top: 70px }
+}
+/* Keep the card's footprint while the dialog owns the slide text. */
+body:has(#large[open]) .cover { min-height: var(--brief-height) }
+/* Keep the CTA group clear of the fixed navigation on short phones. */
+@media (max-width:440px) and (max-height:640px) {
+  #cta .overline { display:none }
+  #cta .copy { margin-top: 8px; line-height: 1.35 }
+  #cta .invitation { padding-top: 14.5svh }
+  #cta .ctabs { gap:8px }
+  #cta .ctabs>a { min-height:46px!important; height:46px!important }
+  #cta .contact { margin-top:9px }
+  #cta .legal { margin-top:0; font-size:12px; column-gap:9px }
+  #cta .legal a { padding-block:5px }
+}
+@media (min-width:640px) and (max-height:500px) {
+  #cta .closure {
+    display:grid;
+    grid-template-columns: 48% 47%;
+    grid-template-rows: 1fr auto auto;
+    max-width:920px;
+    align-items:center;
+  }
+  #cta .invitation { display:contents }
+  #cta .ctabs { grid-area:1/2/4/3; margin-top:56px; gap:9px }
+  #cta .ctabs>a { min-height:46px!important; height:46px!important }
+  #cta h2 { font-size:clamp(21px,3vw,32px) }
+  #cta .copy { margin-top:11px }
+  #cta .contact, #cta .legal { text-align:left; justify-content:flex-start; margin-top:6px; font-size:12px }
+  #cta .contact a { padding-inline:0 }
+  #cta .legal a { padding-block:4px }
+}

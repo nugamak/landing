@@ -15,6 +15,20 @@ function position(el){
  return {x,y,w:el.offsetWidth,h:el.offsetHeight}
 }
 const lastIndex=sections.length-1, two=n=>String(n).padStart(2,'0');
+const slideList=all('#briefing .brief'),briefing=$('#briefing'),cover=$('.cover'),large=$('#large');
+let hashTimer=0,activeUntil=0;
+function refreshAnchor(){
+ clearTimeout(hashTimer);
+ if(current<0||run||document.hidden)return;
+ const anchor='#'+sections[current].id;
+ if(location.hash!==anchor&&(current!==0||location.hash))history.replaceState(null,'',anchor)
+}
+function resumeFlight(){
+ activeUntil=performance.now()+1650;
+ rest=0;
+ if(clip&&clip.paused&&!motion.matches&&!document.hidden)clip.play().catch(()=>{});
+ wake()
+}
 const selected={step:0,rank:2,rate:1,deck:0,person:0,phone:1,cta:0};
 const ledges=all('.steps button b'),rankLabels=['Junior','Mid','Senior','Elite'];
 let hop=null, landNode=null,flightPaused=0;
@@ -22,7 +36,8 @@ function measure(){
  W=document.documentElement.clientWidth;H=innerHeight;mobile=matchMedia('(max-width:900px)').matches;
  const gap=position($('.fly-space'));
  stops=sections.map(el=>el.offsetTop);
- stops[lastIndex]=document.documentElement.scrollHeight-H;
+ // If the last section is taller than the viewport, start at its heading.
+ stops[lastIndex]=min(stops[lastIndex],document.documentElement.scrollHeight-H);
  // Actual clear space between each pair of content blocks, in document coordinates.
  const blocks=sections.map(el=>position(el.querySelector('.body')));
  blanks=blocks.slice(1).map((b,i)=>(blocks[i].y+blocks[i].h+b.y)*.5);
@@ -55,7 +70,7 @@ function measure(){
   if(a.el)a.el.style.setProperty('--x',((a.x-position(a.el).x)/a.el.offsetWidth*100)+'%')
  }
  pilot.style.width=pilot.style.height=base+'px';
- scrollUI();wake()
+ scrollUI();resumeFlight()
 }
 function adjust(n){
  const from=spots[n];measure();
@@ -138,6 +153,7 @@ function fly(target,dt,now){
  x+=soft*(Math.sin(clock*1.3)*size*.012+mx*W*.018);
  yy+=soft*(Math.sin(clock*2.15)*size*.014+my*H*.016);
  yaw+=.082*Math.sin(clock*1.26)*air+.28*mx*air+.04*Math.sin(clock)*landing;
+ if(y>stops[lastIndex])yy-=y-stops[lastIndex];
  if(!mobile)yy+=landing*min(.095*H,max(-.095*H,y-target));
  yy=max(size*(.446-.19*landing)+min(70,H*.08),min(H-68-size*.275,yy));
  x=max(size*.417,min(x,W-size*.42));
@@ -198,7 +214,7 @@ function createClock(start,timeline=document.timeline){
  }
 }
 function stop(retain=true){
- if(run){flightPaused=retain?run.prev:0;run=null;label()}
+ if(run){flightPaused=retain?run.prev:0;run=null;label();if(retain)refreshAnchor()}
  if(!retain){flightPaused=0;done=false;label()}
 }
 function begin(start,resume=false,clock=createClock(start)){
@@ -208,6 +224,7 @@ function begin(start,resume=false,clock=createClock(start)){
    for(const [key,n] of Object.entries({step:0,rank:2,rate:0,person:0,deck:0,phone:1,cta:0}))select(key,n,false);
    oldY=0;hop=null;scrollTo(0,0);scrollUI()
  }
+ window.HiveEnv?.requestFilm();
  done=false;flightPaused=0;
  run={start:start-offset,prev:offset,clock};label();rest=0;wake()
 }
@@ -224,7 +241,7 @@ function stepTour(){
  const p=i===lastIndex?0:ease((elapsed-starts[i]-holds[i])/travel[i]);
  const y=i===lastIndex?stops[i]:mix(stops[i],stops[i+1],p);
  if(Math.abs(scrollY-y)>.45)scrollTo(0,y);
- if(elapsed>=duration){done=true;flightPaused=0;run=null;label()}
+ if(elapsed>=duration){done=true;flightPaused=0;run=null;label();refreshAnchor()}
 }
 let rest=0,fine=true;
 function tick(now){
@@ -235,7 +252,11 @@ function tick(now){
   const dt=last?min(.2,max(.005,elapsed/1000)):.016;last=now;clock+=dt;
   if(!run||hop||rest<.999||Math.abs(oldY-scrollY)>.3)rest=fly(scrollY,dt,now)
  }
- if(run||hop||((model||clip)&&Math.abs(oldY-scrollY)>.3)||model&&rest<.999)wake()
+ // Keep moving and landing at full resolution. Once input settles, hold
+ // the last rendered pose instead of redrawing the same scene indefinitely.
+ const moving=(model||clip)&&Math.abs(oldY-scrollY)>.3;
+ if(run||hop||moving||((model||clip)&&rest<.999&&now<activeUntil))wake();
+ else if(clip&&!clip.paused)clip.pause()
 }
 function wake(){if(!frame&&!motion.matches&&!document.hidden)frame=requestAnimationFrame(tick)}
 function fallback(){
@@ -245,11 +266,12 @@ function fallback(){
 }
 async function start(){
  if(motion.matches)return;
- if(model||clip){clip?.play().catch(()=>{});wake();return}
+ if(model||clip){resumeFlight();return}
  try{
+  // Skip the 3D bundle entirely if only the original WebM can play.
+  if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))return fallback();
   const {makeBee}=await import('./robot.js');
   if(motion.matches||model||clip)return;
-  if(!canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'}))return fallback();
   model=makeBee(canvas);model.resize(Math.ceil(min(960,base*1.35)));pilot.dataset.mode='3d';measure();
   canvas.addEventListener('webglcontextlost',fallback,{once:true})
  }catch(err){console.warn('3D:',err.message);fallback()}
@@ -279,7 +301,7 @@ function setLanguage(english){
  language.ariaLabel=words('Switch to English','Переключить на русский');
  for(const [el,eng] of texts)el.textContent=words(el.dataset.ru,eng);
  for(const [selector,ru,eng] of [
-   ['#navToggle','Меню','Menu'],['.cover','Увеличить слайд','Enlarge slide'],
+   ['#navToggle','Меню','Menu'],['.expand','Увеличить слайд','Enlarge slide'],['#large','Презентация OTCHive','OTCHive presentation'],
    ['.close','Закрыть','Close'],['[data-dir="-1"]','Предыдущий слайд','Previous slide'],
    ['[data-dir="1"]','Следующий слайд','Next slide'],['.price-tabs','Тарифы','Plans']
  ])for(const el of all(selector))el.ariaLabel=words(ru,eng);
@@ -287,9 +309,11 @@ function setLanguage(english){
 }
 language.onclick=()=>{
  const index=current;
+ stop(false);
  setLanguage(!en);
  const url=new URL(location.href);
  url.searchParams.set('lang',document.documentElement.lang);
+ url.hash=sections[index].id;
  history.replaceState(null,'',url);
  if(index>=0)go(index,true)
 };
@@ -328,10 +352,12 @@ function select(key,n,animate=true){
  }else if(key==='person'){
   all('.people a').forEach((el,i)=>el.classList.toggle('picked',i===n))
  }else if(key==='deck'){
-  all('.cover img,.big-slide img').forEach(el=>{el.src='assets/slide-'+n+'.webp';el.alt='OTCHive · '+(n+1)+' / 12'});
-  all('.page-no').forEach(el=>el.textContent=two(n+1)+' / 12');
+  slideList.forEach((slide,i)=>slide.hidden=i!==n);
+  if(large.open)$('.big-slide').scrollTop=0;
+  all('.page-no').forEach(el=>el.textContent=two(n+1)+' / '+slideList.length);
   all('.pips i').forEach((el,i)=>el.classList.toggle('on',i===n))
  }
+ if(key==='deck'&&large.open)return;
  if(animate)adjust({phone:2,cta:9,step:3,rank:4,rate:5,person:7,deck:8}[key]);else measure()
 }
 for(const key of ['step','rate','rank']){
@@ -345,12 +371,25 @@ const launch=$('#cta .honey-launch');
 for(const event of ['pointerenter','focus','pointerleave','blur']){
  launch.addEventListener(event,()=>{if(current===9&&!run&&!mobile)select('cta',Number(event==='pointerenter'||event==='focus'))})
 }
-function turn(dir){stop(false);select('deck',(selected.deck+dir+12)%12)}
+function turn(dir){stop(false);select('deck',(selected.deck+dir+slideList.length)%slideList.length)}
 all('[data-dir]').forEach(el=>el.onclick=()=>turn(Number(el.dataset.dir)));
 let swiped=0,beginX=0;
 $('.book').addEventListener('touchstart',e=>beginX=e.touches[0].clientX,{passive:true});
 $('.book').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-beginX;if(Math.abs(d)>42){turn(-Math.sign(d));swiped=Date.now()}},{passive:true});
-$('.cover').onclick=()=>{if(Date.now()-swiped>500){stop(false);$('#large').showModal()}};
+$('.expand').onclick=()=>{
+ if(Date.now()-swiped<=500)return;
+ stop(false);
+ cover.style.setProperty('--brief-height',cover.offsetHeight+'px');
+ $('.big-slide').append(briefing);
+ large.showModal()
+};
+large.addEventListener('close',()=>{
+ cover.prepend(briefing);
+ measure()
+});
+$('.honey-investor').addEventListener('keydown',e=>{
+ if(e.key===' '){e.preventDefault();if(!e.repeat)e.currentTarget.click()}
+});
 for(const el of all('dialog')){
  el.querySelector('.close').onclick=()=>el.close();
  el.addEventListener('click',e=>{
@@ -376,17 +415,23 @@ for(const a of all('a[href^="#"]'))a.addEventListener('click',e=>{
  }
 });
 tour.onclick=play;
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!mobile){pmx=e.clientX/W*2-1;pmy=e.clientY/H*2-1}},{passive:true});
-document.addEventListener('pointerleave',()=>pmx=pmy=0);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!mobile){pmx=e.clientX/W*2-1;pmy=e.clientY/H*2-1;if(spots?.[current]?.hover)resumeFlight()}},{passive:true});
+document.addEventListener('pointerleave',()=>{pmx=pmy=0;if(spots?.[current]?.hover)resumeFlight()});
 for(const event of ['wheel','touchstart','keydown'])addEventListener(event,e=>{
  if(e.type==='wheel'||!tour.contains(e.target))stop(false);
- if(e.type==='keydown'&&!e.target.closest('input,textarea,select')&&current===8&&['ArrowLeft','ArrowRight'].includes(e.key))turn(e.key==='ArrowRight'?1:-1)
+ if(e.type==='keydown'&&!e.target.closest('input,textarea,select')&&(current===8||large.open)&&['ArrowLeft','ArrowRight'].includes(e.key))turn(e.key==='ArrowRight'?1:-1)
 },{passive:true});
-addEventListener('scroll',()=>{scrollUI();rest=0;wake()},{passive:true});
+addEventListener('scroll',()=>{
+ scrollUI();resumeFlight();
+ clearTimeout(hashTimer);
+ if(!run)hashTimer=setTimeout(refreshAnchor,180)
+},{passive:true});
 // Fragment navigation can change scrollY before the browser delivers a scroll event.
 addEventListener('hashchange',()=>{stop(false);hop=null;oldY=scrollY;rest=0;measure()});
 addEventListener('resize',measure);
-document.addEventListener('visibilitychange',()=>document.hidden?stop():wake());
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){stop();clip?.pause()}else resumeFlight()
+});
 function applyMotion(disabled){
  if(disabled){
   stop(false);clip?.pause();cancelAnimationFrame(frame);frame=0
@@ -395,7 +440,8 @@ function applyMotion(disabled){
 if(window.HiveEnv)window.HiveEnv.onMotionChange(applyMotion);
 else motion.addEventListener('change',e=>applyMotion(e.matches));
 $('.people a').classList.add('picked');
-window.hiveFlight={go,begin,stop,createClock,get playing(){return !!run},get index(){return current},get paused(){return flightPaused>0},get duration(){return duration}};
+$('.pips i').classList.add('on');
+window.hiveFlight={go,begin,stop,createClock,get endY(){return stops?.[lastIndex]},get playing(){return !!run},get index(){return current},get paused(){return flightPaused>0},get duration(){return duration}};
 setLanguage(new URLSearchParams(location.search).get('lang')!=='ru');
 document.body.classList.add('ready');document.fonts.ready.then(measure);start();
 })();

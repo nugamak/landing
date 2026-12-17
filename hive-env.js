@@ -17,12 +17,13 @@
   var plane = layer && layer.querySelector('.hive-film');
   if (!vid || !plane) return;
 
+  var requested = false;
   var ready = false, failed = false, rt = 0;
   var target = 0, current = 0, raf = 0;
   var pending = null, seekTimer = 0;
 
   function docProgress() {
-    var max = doc.documentElement.scrollHeight - global.innerHeight;
+    var max = global.hiveFlight?.endY || doc.documentElement.scrollHeight - global.innerHeight;
     if (max <= 0) return 0;
     var y = global.scrollY || doc.documentElement.scrollTop || 0;
     return Math.min(1, Math.max(0, y / max));
@@ -132,7 +133,24 @@
   doc.addEventListener('visibilitychange', function () {
     if (!doc.hidden) ensureRunning();
   });
-  global.addEventListener('scroll', ensureRunning, { passive: true });
+  // Use the existing poster until movement needs a decoded frame. A restored
+  // position or a deep link must also work without user input.
+  function requestFilm() {
+    if (requested || reduce.matches || saveData()) return;
+    requested = true;
+    start();
+  }
+  global.addEventListener('scroll', function () {
+    if (global.scrollY > 0) requestFilm();
+    ensureRunning();
+  }, { passive: true });
+  global.addEventListener('wheel', function (event) {
+    if (!event.ctrlKey && event.deltaY > 0) requestFilm();
+  }, { passive: true });
+  global.addEventListener('touchmove', requestFilm, { passive: true });
+  global.addEventListener('pageshow', function () {
+    if (global.scrollY > 0) requestFilm();
+  });
   global.addEventListener('hashchange', ensureRunning);
   if (global.ResizeObserver) new ResizeObserver(ensureRunning).observe(doc.body);
 
@@ -150,6 +168,8 @@
     if (reduce.matches) return;
     ensureRunning();
     if (saveData()) return;
+    if (global.scrollY > 0) requested = true;
+    if (!requested) return;
     if (!pick()) { activate(); return; }
     teardown();
     failed = false;
@@ -175,6 +195,7 @@
   motionHandlers.push(function (disabled) {
     clearTimeout(rt);
     if (!disabled) { start(); return; }
+    requested = false;
     teardown();
     plane.style.transform = '';
     lastPosition = -1;
@@ -227,6 +248,7 @@
   }, { passive: true });
 
   global.HiveEnv = {
+    requestFilm: requestFilm,
     onMotionChange: function (handler) { motionHandlers.push(handler); },
     state: function () { return layer.dataset.state; },
     time: function () { return ready ? vid.currentTime : 0; },

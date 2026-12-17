@@ -83,10 +83,9 @@ nav .navlinks{gap:clamp(18px,2.1vw,36px)}
 .people a:is(:hover,:focus-visible){color:var(--a)}.people a:is(:hover,:focus-visible) svg{transform:translate(2px,-2px) rotate(-45deg)}
 #deck .split{grid-template-columns:38% 58%}
 .book{margin-top:9svh;touch-action:pan-y}
-.cover{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:5px;border:1px solid #d7bc8c88;background:#101012;box-shadow:0 24px 70px #0009;border-radius:17px;transition:border-color .46s}
+.cover{position:relative;display:block;width:100%;padding:5px;border:1px solid #d7bc8c88;background:#101012;box-shadow:0 24px 70px #0009;border-radius:17px;transition:border-color .46s}
 .cover.lit{border-color:#f7ce8c}
-.cover img{display:block;position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:contain;border-radius:13px}
-.cover span{position:absolute;bottom:15px;right:15px;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff47;background:#101014cd}
+.expand span{position:absolute;bottom:15px;right:15px;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid #ffffff47;background:#101014cd}
 .book-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px;position:relative}
 .book-nav button,.close{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid #eabb7c66;background:#171517;color:#ffd69a}
 .book-nav button:hover,.close:hover{background:#473119}
@@ -97,7 +96,6 @@ nav .navlinks{gap:clamp(18px,2.1vw,36px)}
 .pips .on{background:var(--a)}
 dialog{background:#141417;border:1px solid var(--hair);border-radius:22px;color:white;max-width:min(95vw,1300px);padding:16px}
 dialog::backdrop{background:#060709ee}
-.big-slide img{display:block;max-height:70svh;width:100%;object-fit:contain}
 .close{font-size:26px}
 #inquiry{width:min(90vw,450px);padding:34px}
 #inquiry .close{position:absolute;right:15px;top:15px}
@@ -149,8 +147,8 @@ dialog::backdrop{background:#060709ee}
  .people small{font-size:13px}.initial{width:43px;border-radius:14px;font-size:15px}
  .book{margin-top:clamp(130px,22svh,205px)}
  .book-nav{gap:12px}.pips{gap:3px}.pips i{width:7px}.page-no{font-size:13px}
- .cover span{bottom:11px;right:11px;width:32px;height:32px}
- .cover span svg{width:17px}
+ .expand span{bottom:11px;right:11px;width:32px;height:32px}
+ .expand span svg{width:17px}
  #cta .invitation{padding-top:clamp(124px,20svh,203px)}
  #cta .ctabs{grid-template-columns:minmax(0,320px);gap:12px}
  #cta .ctabs>a{font-size:15px!important;min-height:51px!important}

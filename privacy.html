@@ -61,6 +61,12 @@ footer .fl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bo
 footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 @media(max-width:600px){.wrap{padding:40px 18px 70px}.top{padding:13px 16px}.toc ol{columns:1}}
+section.s p a, section.s li a {
+  text-decoration: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .18em;
+}
+a:focus-visible { outline: 2px solid #ffdc94; outline-offset: 3px }
 </style>
 </head>
 <body>
@@ -110,6 +116,7 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
       <div class="row"><div class="k">Deal content</div><div class="v">Orders, bids, milestones, submitted work links, reviews, and the chat messages you exchange about a deal.</div></div>
       <div class="row"><div class="k">On-chain data</div><div class="v">Escrow contract addresses, transaction hashes, and amounts associated with your deals (these are public on TON).</div></div>
       <div class="row"><div class="k">Profile</div><div class="v">Bio, skills, avatar emoji, portfolio/gig entries, and your notification and privacy settings.</div></div>
+      <div class="row"><div class="k">Investor inquiries</div><div class="v">Your name and email address, plus an investment range and message if you choose to provide them. We use these details to review and answer your inquiry. Do not send wallet credentials, recovery phrases or identification documents.</div></div>
       <div class="row"><div class="k">Usage &amp; device</div><div class="v">Sessions (device, platform, approximate IP, last-seen time), check-in/streak activity, and product analytics events used to operate and improve the Service.</div></div>
     </div>
   </section>
@@ -144,7 +151,7 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
       <li><strong>The TON network and public RPC/indexing providers</strong> (e.g. toncenter) — to deploy contracts and read/confirm on-chain state;</li>
       <li><strong>OAuth providers</strong> (X, Discord, GitHub) — only if you connect them, to verify your linked account;</li>
       <li><strong>Hosting and infrastructure providers</strong> (e.g. Vercel for the web app/landing, Railway for the backend) — to run the Service;</li>
-      <li><strong>Form processing</strong> (Formspree) — only if you submit the contact/inquiry form on the website.</li>
+      <li><strong>Form processing</strong> (Formspree) — delivers the website inquiry to our team by email when you submit the form.</li>
     </ul>
     <p>We may also disclose data if required by law, to protect our rights or users, or as part of a business transfer. Other users see what you make visible (your public profile, listings, reviews, and messages within your deals).</p>
   </section>
@@ -156,6 +163,7 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 
   <section class="s" id="retention">
     <h2><span class="n">7</span> Data retention</h2>
+    <p>Website inquiries can be stored in Formspree and the team mailbox independently of your Mini App account. The retention schedule for these inquiries is still under review. To request deletion of an inquiry, <a href="#contact">contact us</a> using the email address you entered.</p>
     <p>We keep off-chain data while your account is active and for as long as needed to provide the Service and to meet legal, security, dispute-resolution, and anti-abuse obligations. We may retain certain records (such as ban or fraud signals) longer to protect the platform. On-chain data is permanent and outside our control.</p>
   </section>
 
@@ -201,6 +209,6 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
   </div>
   <p>© <span id="yr"></span> OTCHive. Non-custodial escrow infrastructure for TON.</p>
 </footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script defer src="/document-year.js"></script>
 </body>
 </html>
