@@ -50,6 +50,12 @@ footer .fl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bo
 footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 @media(max-width:600px){.wrap{padding:40px 18px 70px}.top{padding:13px 16px}.toc ol{columns:1}}
+section.s p a, section.s li a {
+  text-decoration: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .18em;
+}
+a:focus-visible { outline: 2px solid #ffdc94; outline-offset: 3px }
 </style>
 </head>
 <body>
@@ -115,7 +121,7 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
     <h2><span class="n">4</span> How escrow works</h2>
     <p><strong>Technical notes · v1.2 · draft.</strong> These notes describe the reviewed v1.2 contract code. Older contracts may behave differently. Confirm the contract version for your deal or milestone before relying on these rules.</p>
     <ul>
-      <li><strong>Funding.</strong> The client deploys and funds the contract from their own wallet with the agreed amount (shown as GRAM on TON at the payment step).</li>
+      <li><strong>Funding.</strong> The client deploys and funds the contract from their own wallet with the agreed amount.</li>
       <li><strong>Delivery.</strong> The executor marks work started, then submits the work on-chain.</li>
       <li><strong>Acceptance.</strong> Only the client can use AcceptWork, and only while submitted work is awaiting acceptance. On acceptance the contract pays the executor the amount minus the platform commission, sends the commission to the platform address, and returns any remainder to the client.</li>
       <li><strong>Revision.</strong> The client may request a limited number of revisions before accepting.</li>
@@ -138,7 +144,9 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 
   <section class="s" id="premium">
     <h2><span class="n">7</span> Premium &amp; Boost</h2>
-    <p><strong>Premium</strong> is an optional paid subscription that lowers your commission tier and unlocks additional features. Daily limits on orders and bids depend on the active service configuration. <strong>Boost</strong> is an optional paid promotion that increases a listing's visibility for a limited period. Prices are shown in the Service at the point of purchase and may be paid in GRAM on TON or, where offered, with Hive Points. Paid features are consumed when activated and, given their digital and on-chain nature, are generally non-refundable except where required by law.</p>
+    <p><strong>Premium</strong> is an optional subscription with a reduced commission tier. Daily order and bid limits depend on the service settings. <strong>Boost</strong> is an optional promotion that temporarily increases a listing’s visibility.</p>
+    <p>Paid digital features sold inside Telegram must use <a href="https://core.telegram.org/bots/payments-stars" rel="noopener noreferrer">Telegram Stars</a>. Check the price, duration and availability in the Mini App before buying. This page does not offer a purchase. If the Stars checkout is unavailable, do not send cryptocurrency to activate these features.</p>
+    <p>Payments for digital features are separate from TON escrow between a client and an executor. For questions about an in-app purchase, <a href="https://t.me/OTCHiveSupport_Bot" rel="noopener noreferrer">contact support</a>.</p>
   </section>
 
   <section class="s" id="points">
@@ -227,6 +235,6 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
   </div>
   <p>© <span id="yr"></span> OTCHive. Non-custodial escrow infrastructure for TON.</p>
 </footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script defer src="/document-year.js"></script>
 </body>
 </html>
