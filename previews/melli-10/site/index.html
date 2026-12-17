@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<title>OTCHive — Полёт через HIVE · 10 эпизодов</title>
+<link rel="icon" href="favicon-32x32.png">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="interactions.css"><link rel="stylesheet" href="flight.css">
+<script defer src="hive-env.js"></script><script defer src="headline-mesh.js"></script><script defer src="honey-buttons.js"></script>
+<script defer src="story.js"></script>
+<link rel="stylesheet" href="journey.css"></head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="ton" viewBox="0 0 24 24"><path d="M3.3 4.6a1.6 1.6 0 0 0-1.4 2.45l9.1 14a1.2 1.2 0 0 0 2 0l9.1-14a1.6 1.6 0 0 0-1.4-2.45zM12 5v16"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.91 3.64c-.39-.32-1-.35-1.7-.09C16.68 4.94 6.2 9.3 2.26 11 1 11.55.79 12.22 2 12.69l4.68 1.47c.8.25 1.27.12 1.86-.24l9-5.8c.48-.31.72-.11.34.27l-6.92 6.38c-.57.52-.65.92.05 1.42l6.09 4.1c1.01.6 1.84.3 2.13-.84l2.86-14.34c.14-.69.18-1.19-.18-1.47Z"/></symbol>
+<symbol id="shield" viewBox="0 0 32 32"><path d="M16 3 28 8v7c0 8-7 12.5-12 15C11 27.5 4 23 4 15V8zM10 15l4 4 8-8"/></symbol>
+<symbol id="balance" viewBox="0 0 32 32"><path d="M16 4v23m-6 1h12M4 10l12-3 12 3M7 10l-5 9c2 4 8 4 10 0zm18 0-5 9c2 4 8 4 10 0zM2 19h10m8 0h10"/></symbol>
+</defs></svg>
+<div id="hiveEnv" data-state="off" aria-hidden="true">
+ <div class="hive-glow"></div>
+ <div class="hive-film"><video class="hive-env-vid" muted playsinline preload="none" disablepictureinpicture data-wide="media/hive-env.mp4" data-wide-poster="media/hive-env-poster.webp" data-narrow="media/hive-env-mobile.mp4" data-narrow-poster="media/hive-env-mobile-poster.webp"></video></div>
+</div>
+<div class="light" aria-hidden="true"></div>
+<div id="pilot" aria-hidden="true"><canvas id="bee"></canvas></div>
+<header><nav aria-label="OTCHive">
+ <a href="#hero" class="home"><img src="android-chrome-192x192.png" alt="">OTC<span>Hive</span></a>
+ <div class="navlinks"><a href="#hero" data-en="Overview" aria-current="true">Обзор</a><a href="#features" data-en="Features">Возможности</a><a href="#screens" data-en="Product">Продукт</a><a href="#how" data-en="Process">Процесс</a><a href="#cta" data-en="Start">Начать</a></div>
+ <div class="tools"><button id="language" aria-label="Switch to English">EN</button>
+ <a class="telegram" href="https://t.me/OTCHiveBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg><use href="#plane"/></svg><span>Telegram</span></a></div>
+</nav></header>
+<main>
+<section id="hero">
+ <div class="body">
+ <div class="hero-left">
+   <div class="overline"><svg><use href="#ton"/></svg>TON Blockchain <i></i> Telegram Mini App</div>
+   <h1 class="htitle"><span data-k="ht2">Trustless Escrow</span><br><span data-en="Infrastructure">Инфраструктура</span><br><span class="gold" data-en="for TON.">для TON.</span></h1>
+   <div class="fly-space" aria-hidden="true"></div>
+   <p class="intro" data-en="Non-custodial, on-chain settlement for Telegram-based transactions. Funds move by smart-contract rules.">Некастодиальные, on-chain расчёты для Telegram-транзакций. Средства движутся по правилам смарт-контракта.</p>
+   <div class="hbtns"><a href="https://t.me/OTCHiveBot" class="btn-gold honey-launch" target="_blank" rel="noopener noreferrer"><svg><use href="#plane"/></svg><span data-en="Open Mini App">Открыть Mini App</span></a>
+   <a class="more" href="#screens"><span data-en="View demo">Демо</span><svg><use href="#arr"/></svg></a></div>
+ </div>
+ </div>
+</section>
+<section id="features">
+ <div class="body">
+ <div class="section-title"><div class="overline" data-en="Features">Возможности</div><h2><span data-en="Everything needed for">Всё необходимое для</span><br><span class="gold" data-en="a safe deal">безопасной сделки</span></h2></div>
+ <div class="fgrid">
+ <article class="fcard"><div class="hex"><svg viewBox="0 0 32 32"><use href="#shield"/></svg></div>
+ <h3>Smart Contract Escrow</h3><p data-en="Funds are released by the smart contract on acceptance, refund or dispute resolution.">Средства разблокирует смарт-контракт по правилам сделки. Приёмка, возврат или решение спора.</p></article>
+ <article class="fcard"><div class="hex"><svg><use href="#plane"/></svg></div>
+ <h3 data-en="Telegram Native">Нативно в Telegram</h3><p data-en="Works inside Telegram Mini Apps. TonConnect 2.0 · No install required.">Работает внутри Telegram Mini Apps. TonConnect 2.0 · Без установок.</p></article>
+ <article class="fcard"><div class="hex"><svg viewBox="0 0 32 32"><use href="#balance"/></svg></div>
+ <h3 data-en="Clear dispute path">Разрешение споров</h3><p data-en="Funds released by smart contract under deal rules. Zero middlemen.">Средства освобождает смарт-контракт по правилам сделки. Без посредников.</p></article>
+ </div>
+ </div>
+</section>
+<section id="screens">
+ <div class="body product">
+  <div class="section-title">
+   <div class="overline" data-en="Live product">Живой продукт</div>
+   <h2><span data-en="Ready product.">Готовый продукт.</span><br><span class="gold" data-en="Not a mockup.">Не макет.</span></h2>
+   <div class="screen-options" aria-label="Mini App">
+    <button data-phone="0">Trust Score</button><button data-phone="1" aria-pressed="true" data-en="Exchange">Биржа</button><button data-phone="2" data-en="Escrow">Эскроу</button>
+   </div>
+  </div>
+  <div class="phones">
+    <div class="phone-frame" data-shift="-1"><img src="assets/phone-1.webp" width="653" height="1280" alt="Trust Score"></div>
+    <div class="phone-frame" data-shift="0"><img src="assets/phone-2.webp" width="653" height="1280" alt="Exchange"></div>
+    <div class="phone-frame" data-shift="1"><img src="assets/phone-3.webp" width="653" height="1280" alt="Escrow"></div>
+  </div>
+  <a href="https://t.me/OTCHiveBot" class="btn-gold honey-launch" target="_blank" rel="noopener noreferrer"><svg><use href="#plane"/></svg><span data-en="Open Mini App">Открыть Mini App</span></a>
+ </div>
+</section>
+<section id="how">
+ <div class="body">
+ <div class="section-title"><div class="overline" data-en="Process">Процесс</div><h2><span data-en="Three steps to">Три шага до</span><br><span class="gold" data-en="a safe deal">безопасной сделки</span></h2></div>
+ <div class="steps rail" role="group" aria-label="Escrow">
+ <button data-action="step" aria-pressed="true"><b>01</b><span data-en="Task">Задача</span></button><button data-action="step" aria-pressed="false"><b>02</b><span data-en="Work">Работа</span></button><button data-action="step" aria-pressed="false"><b>03</b><span data-en="Review">Приёмка</span></button>
+ </div>
+ <div class="explain" aria-live="polite">
+ <article ><h3 data-en="The client posts a task">Клиент публикует задачу</h3><p data-en="Funds are held in a smart contract until settlement or a refund.">Средства блокируются в смарт-контракте до завершения сделки или возврата.</p></article><article hidden><h3 data-en="The contractor accepts">Исполнитель принимает задачу</h3><p data-en="Both parties agree on the details in a private Telegram chat.">Участники обсуждают детали в приватном чате сделки в Telegram.</p></article><article hidden><h3 data-en="The client accepts the work">Клиент принимает работу</h3><p data-en="After acceptance, the smart contract sends payment to the contractor.">После приёмки смарт-контракт отправляет выплату исполнителю.</p></article>
+ </div>
+ </div>
+</section>
+<section id="trust">
+ <div class="body split">
+ <div class="section-title"><div class="overline" data-en="Reputation">Репутация</div><h2><span >Trust Score</span><br><span class="gold" >0.0 — 10.0</span></h2><p class="copy" data-en="Verification, completed escrow deals, reviews and account history contribute to the score.">На оценку влияют верификация, завершённые эскроу-сделки, отзывы и история аккаунта.</p></div>
+ <div class="dial-block">
+  <div class="dial">
+   <svg viewBox="0 0 300 300" aria-hidden="true">
+   <defs><linearGradient id="arcGold" x1="0%" y1="0%" x2="90%" y2="100%"><stop stop-color="#b97527"/><stop offset=".5" stop-color="#ffdb8d"/><stop offset="1" stop-color="#edaa46"/></linearGradient></defs>
+   <g transform="rotate(135 150 150)" pathLength="100">
+    <circle cx="150" cy="150" r="141" stroke="#ffe0ad57" stroke-width="1" pathLength="100" stroke-dasharray=".1 .9"/>
+    <circle cx="150" cy="150" r="129" stroke="#554739" stroke-width="5" pathLength="100" stroke-dasharray="75 100"/>
+    <circle class="gauge" cx="150" cy="150" r="129" stroke="url(#arcGold)" stroke-width="5" pathLength="100" stroke-dasharray="60 100"/>
+    <circle cx="150" cy="150" r="114" stroke="#ffd99d9c" stroke-width="5" pathLength="100" stroke-linecap="butt" stroke-dasharray=".14 1.36"/>
+   </g>
+   </svg>
+   <div class="value" aria-live="polite"><small data-en="Example">Пример</small><strong class="gold">8.0</strong><span>Senior</span></div>
+  </div>
+  <div class="ranks rail" role="group" aria-label="Trust Score">
+  <button data-action="rank" aria-pressed="false">Junior<small>0 – 5</small></button><button data-action="rank" aria-pressed="false">Mid<small>5 – 7</small></button><button data-action="rank" aria-pressed="true">Senior<small>7 – 9</small></button><button data-action="rank" aria-pressed="false">Elite<small>9 – 10</small></button>
+  </div>
+ </div>
+ </div>
+</section>
+<section id="fees">
+ <div class="body split">
+ <div class="section-title"><div class="overline" data-en="Pricing">Комиссии</div><h2><span data-en="One fee.">Одна комиссия.</span><br><span class="gold" data-en="No hidden fees.">Без скрытых платежей.</span></h2></div>
+ <div class="ticket">
+  <div class="price-tabs rail" role="group" aria-label="Plans">
+  <button data-action="rate" aria-pressed="false">Free</button><button data-action="rate" aria-pressed="true">Trust Score 8+</button><button data-action="rate" aria-pressed="false">Premium</button>
+  </div>
+  <div class="quote" aria-live="polite"><strong class="gold">8<span>%</span></strong>
+  <p hidden data-en="Standard fee for a completed escrow deal.">Стандартная комиссия за завершённую эскроу-сделку.</p>
+  <p data-en="A lower fee earned through reputation. No subscription required.">Сниженная комиссия за репутацию. Подписка не нужна.</p>
+  <p hidden data-en="The lowest fee. Daily limits depend on service settings.">Минимальная комиссия. Дневные лимиты зависят от настроек сервиса.</p></div>
+  <div class="stub"><svg><use href="#ton"/></svg> OTCHive <i></i> TON Escrow </div>
+ </div>
+ </div>
+</section>
+<section id="telegram">
+ <div class="body split">
+ <div class="tg-title">
+ <div class="section-title"><div class="overline" >Telegram Mini App</div><h2><span data-en="Why">Почему</span><br><span class="gold" >Telegram?</span></h2></div>
+ <div class="research"><strong class="gold">20+</strong><span data-en="interviews with Telegram OTC participants">интервью с участниками OTC-сделок в Telegram</span></div>
+ </div>
+ <div class="messenger">
+ <div class="signal" aria-hidden="true"><div><svg><use href="#plane"/></svg></div></div>
+ <div class="bubbles">
+  <div><h3 data-en="The risk of non-payment">Риск неоплаты</h3><p data-en="Interviewees described how often a deal depends on trust alone.">Участники интервью рассказывали, как часто приходится полагаться на доверие.</p></div>
+  <div><h3>OTCHive <span>× TON</span></h3><p data-en="The conversation stays in Telegram. A TON smart contract holds the funds.">Общение остаётся в Telegram. Средства удерживает смарт-контракт в сети TON.</p></div>
+ </div>
+ </div>
+ </div>
+</section>
+<section id="team">
+ <div class="body split">
+ <div class="section-title"><div class="overline" data-en="Team">Команда</div><h2><span data-en="Built by operators,">Строим сами,</span><br><span class="gold" data-en="not theorists.">не теоретики.</span></h2><p class="copy" data-en="Web3 founders, finance professionals and product builders.">Основатели Web3-проектов, специалисты по финансам и развитию продуктов.</p></div>
+ <div class="people">
+ <a href="https://www.linkedin.com/in/ruslan-nugamak-659690162/" target="_blank" rel="noopener noreferrer" aria-label="Nugamak, CEO &amp; Founder, LinkedIn"><span class="initial">N</span><span>Nugamak<small>CEO &amp; Founder</small></span><svg><use href="#arr"/></svg></a><a href="https://www.linkedin.com/in/olena-tertyshnyk/" target="_blank" rel="noopener noreferrer" aria-label="Olena Tera, Finance &amp; Strategy, LinkedIn"><span class="initial">OT</span><span>Olena Tera<small>Finance &amp; Strategy</small></span><svg><use href="#arr"/></svg></a><a href="https://www.linkedin.com/in/dmytrokutsenko/" target="_blank" rel="noopener noreferrer" aria-label="Dmytro Kutsenko, Co-Founder, LinkedIn"><span class="initial">DK</span><span>Dmytro Kutsenko<small>Co-Founder</small></span><svg><use href="#arr"/></svg></a><a href="https://www.linkedin.com/in/amibars/" target="_blank" rel="noopener noreferrer" aria-label="Amir Bars, Head of Product &amp; Growth, LinkedIn"><span class="initial">AB</span><span>Amir Bars<small>Head of Product &amp; Growth</small></span><svg><use href="#arr"/></svg></a>
+ </div>
+ </div>
+</section>
+<section id="deck">
+ <div class="body split">
+ <div class="section-title"><div class="overline" >Investor Deck</div><h2><span data-en="12 slides.">12 слайдов.</span><br><span class="gold" data-en="The full picture.">Полная картина.</span></h2><p class="copy" data-en="From the trust problem to the product and the people behind OTCHive.">От проблемы доверия до устройства продукта и команды OTCHive.</p></div>
+ <div class="book">
+ <button class="cover" aria-label="Увеличить слайд"><img alt="OTCHive · 1 / 12" src="assets/slide-0.webp"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button>
+ <div class="book-nav">
+ <button data-dir="-1" aria-label="Назад"><svg><use href="#arr"/></svg></button>
+ <div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="page-no" aria-live="polite">01 / 12</span>
+ <button data-dir="1" aria-label="Вперёд"><svg><use href="#arr"/></svg></button>
+ </div></div>
+ </div>
+</section>
+<section id="cta">
+ <div class="body closure">
+ <div class="section-title"><div class="overline" >OTCHive</div><h2><span data-en="Build on TON.">Строй на TON.</span><br><span class="gold" >Escrow Infrastructure.</span></h2><p class="copy" data-en="Non-custodial settlement in Telegram. No middlemen.">Некастодиальные расчёты в Telegram. Без посредников.</p></div>
+ <div class="invitation"><div class="ctabs">
+ <a href="https://t.me/OTCHiveBot" class="btn-gold honey-launch" target="_blank" rel="noopener noreferrer"><svg><use href="#plane"/></svg><span data-en="Open Mini App">Открыть Mini App</span></a>
+ <a href="#inquiry" class="btn-out honey-investor"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-en="Become an Investor">Стать инвестором</span></a>
+ <a href="https://www.otchive.com/terms#escrow" target="_blank" rel="noopener noreferrer" class="btn-out honey-paper"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM8 12h8m-8 4h6M14 3v5h5"/></svg><span data-en="Escrow rules (EN)">Правила эскроу (EN)</span></a></div>
+ <div class="contact"><a href="https://t.me/OTCHive" target="_blank" rel="noopener noreferrer">@OTCHive</a> · <a href="mailto:info@otchive.com">info@otchive.com</a></div>
+ </div>
+ </div>
+</section>
+</main>
+<dialog id="large" aria-label="Investor Deck"><div class="big-slide"><img alt="OTCHive" src="assets/slide-0.webp"></div><div class="book-nav"><button data-dir="-1" aria-label="Назад"><svg><use href="#arr"/></svg></button><span class="page-no">01 / 12</span><button data-dir="1" aria-label="Вперёд"><svg><use href="#arr"/></svg></button><button class="close" aria-label="Закрыть">×</button></div></dialog>
+<dialog id="inquiry"><button class="close" aria-label="Закрыть">×</button><h3 data-en="For investors">Для инвесторов</h3><p data-en="Contact the OTCHive team by email. This preview does not collect applications.">Свяжитесь с командой OTCHive по почте. В этой версии заявки не собираются.</p><a href="mailto:info@otchive.com">info@otchive.com</a></dialog>
+<footer>
+ <div class="counter"><span>01</span><div class="meter"><div></div></div>10</div>
+ <a href="#features" class="next" aria-label="Следующий экран"><svg><use href="#arr"/></svg></a>
+ <button id="tour" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4l10 6-10 6z"/></svg><span>Смотреть полёт</span></button>
+</footer></body></html>
