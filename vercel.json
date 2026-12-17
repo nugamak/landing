@@ -1,6 +1,9 @@
 {
   "git": {
-    "deploymentEnabled": { "security/astra63-landing-20261212": false }
+    "deploymentEnabled": {
+      "security/astra63-landing-20261212": false,
+      "codex/otchive-melli-integration": false
+    }
   },
   "cleanUrls": true,
   "trailingSlash": false,

@@ -1,21 +1,6 @@
-/* ============================================================================
-   OTCHive — HIVE ENVIRONMENT
-   ----------------------------------------------------------------------------
-   One 15-second video is the physical hive the whole page sits inside. Page
-   scroll is its only clock: 0% of the document is 0s, 100% is 15s. It never
-   autoplays, never loops, never restarts per section, and it holds still on a
-   frame the moment scrolling stops.
-
-   The video is encoded all-intra (every frame a keyframe) so any position is an
-   instant seek — that is what makes reverse and fast scrolling exact rather
-   than stuttery.
-
-   When the video is genuinely playable it takes over as the environment and
-   the existing cell canvas drops to response-only, so there is never a second
-   honeycomb competing with the first. If it cannot play — unsupported, offline,
-   Save-Data, reduced motion — the cell wall simply stays as it was and the page
-   is unchanged.
-   ========================================================================== */
+/* OTCHive — one scroll clock for the film and its camera.
+   The original clips contain an almost stationary wall. Move their crop too,
+   including while the decoder is busy or only a poster can be displayed. */
 (function (global, doc) {
   'use strict';
 
@@ -27,16 +12,14 @@
     return !!(c && (c.saveData || /(^|[^0-9])2g/.test(c.effectiveType || '')));
   }
 
-  /* The environment is an enhancement. Anything that says "not now" wins. */
-  if (saveData()) return;
-
   var layer = doc.getElementById('hiveEnv');
   var vid = layer && layer.querySelector('video');
-  if (!vid) return;
+  var plane = layer && layer.querySelector('.hive-film');
+  if (!vid || !plane) return;
 
   var ready = false, failed = false, rt = 0;
   var target = 0, current = 0, raf = 0;
-  var pending = null, seeking = false, seekAt = 0;
+  var pending = null, seekTimer = 0;
 
   function docProgress() {
     var max = doc.documentElement.scrollHeight - global.innerHeight;
@@ -53,37 +36,35 @@
            vid.seekable.end(vid.seekable.length - 1) >= vid.duration * 0.9;
   }
 
-  function seek(t) {
-    if (!ready || reduce.matches || !scrubbable()) return;
-    t = Math.min(vid.duration - 0.02, Math.max(0, t));
-    var now = (global.performance || Date).now();
-    /* Time-boxed rather than a bare flag: a dropped 'seeked' event would
-       otherwise latch the clip forever. */
-    if (seeking && now - seekAt < 350) { pending = t; return; }
-    if (Math.abs(vid.currentTime - t) < 0.02) return;
-    seeking = true; seekAt = now;
-    try { vid.currentTime = t; } catch (e) { seeking = false; }
+  // One decode at a time. Discard intermediate targets, never the final one.
+  function flush() {
+    clearTimeout(seekTimer);
+    if (!ready || reduce.matches || pending == null || doc.hidden) return;
+    if (vid.seeking) {
+      seekTimer = setTimeout(flush, 150);
+      return;
+    }
+    var t = pending;
+    pending = null;
+    if (Math.abs(vid.currentTime - t) < 0.001) return;
+    try { vid.currentTime = t; } catch (_) { pending = t; }
   }
 
-  vid.addEventListener('seeked', function () {
-    seeking = false;
-    if (pending != null) { var p = pending; pending = null; seek(p); }
-  });
-
+  vid.addEventListener('seeked', flush);
   vid.addEventListener('error', function () {
     if (!vid.hasAttribute('src')) return;
     failed = true;
     teardown();
+    ensureRunning();
   });
 
-  vid.addEventListener('loadeddata', function () {
-    if (failed) return;
-    vid.pause();
-    activate();
+  // The range can become seekable later than loadeddata, especially in iframes.
+  ['loadeddata', 'progress', 'canplay', 'durationchange'].forEach(function (name) {
+    vid.addEventListener(name, activate);
   });
-
   function activate() {
-    if (ready || reduce.matches || !scrubbable()) return;
+    if (ready || failed || reduce.matches || vid.readyState < 2 || !scrubbable()) return;
+    vid.pause();
     ready = true;
     layer.dataset.state = 'live';
     ensureRunning();
@@ -92,66 +73,69 @@
   function teardown() {
     ready = false;
     layer.dataset.state = 'off';
-    seeking = false;
+    clearTimeout(seekTimer);
     pending = null;
     cancelAnimationFrame(raf);
     raf = 0;
     if (glow) glow.style.opacity = '0';
   }
 
-  /* Seeking straight to the raw scroll position on every frame reads as
-     chatter on a trackpad. Easing the target instead keeps the camera
-     continuous while still stopping dead when the user does. */
-  function videoStep() {
-    if (!ready || doc.hidden) return;
-    if (!vid.paused) vid.pause();
-    var prog = docProgress();
-    target = prog * vid.duration;
-    current += (target - current) * 0.18;
-    if (Math.abs(target - current) < 0.004) current = target;
-    seek(current);
-
-    /* The clip's own camera moves about 24 units per pixel across a viewport
-       of scroll, which reads as a change of texture rather than as travel. A
-       slow scale on top turns it into a continuous push: the cells grow as you
-       descend, so the page feels like going deeper rather than sliding past.
-       Deliberately gentle - 18% over the whole document, not per section. */
-    var z = 1 + prog * 0.18;
-    if (Math.abs(z - lastZoom) > 0.0008) {
-      lastZoom = z;
-      vid.style.transform = 'scale(' + z.toFixed(4) + ')';
-    }
+  // Pan continuously upwards as the reader moves down. A smooth lateral
+  // curve reframes the cells between landings. Overscan covers every corner.
+  var lastCameraTime = 0, lastPosition = -1;
+  var path = [0, 0.095, 0.15, 0.027, -0.082, 0.03, 0.143, 0.064, -0.042, 0.085];
+  function camera(p) {
+    var u = p * (path.length - 1);
+    var i = Math.min(path.length - 2, Math.floor(u)), t = u - i;
+    var a = path[i], b = path[i + 1];
+    var m = (b - path[Math.max(0, i - 1)]) / 2;
+    var n = (path[Math.min(path.length - 1, i + 2)] - a) / 2;
+    var x = a + t * (m + t * (3*(b-a) - 2*m - n + t * (2*(a-b) + m + n)));
+    var y = 0.225 - 0.47 * p;
+    var zoom = 1.48 + 0.05 * p - 0.147 * Math.sin(Math.PI * p);
+    plane.style.transform = 'translate3d(' + (100*x).toFixed(3) + '%,'
+      + (100*y).toFixed(3) + '%,0) scale(' + zoom.toFixed(5) + ')';
   }
-  var lastZoom = 0;
+  function videoStep(now) {
+    target = docProgress();
+    var dt = now - lastCameraTime;
+    lastCameraTime = now;
+    // Do not simulate extra ticks when a slow renderer skips a frame.
+    if (dt >= 100 || Math.abs(target - current) > 0.2) current = target;
+    else current += (target - current) * (1 - Math.exp(-dt / 43));
+    if (Math.abs(target - current) < 0.0002) current = target;
+    if (lastPosition !== current) {
+      camera(current);
+      lastPosition = current;
+    }
+    if (!ready) return;
+    if (!vid.paused) vid.pause();
+    // Decode the actual scroll position immediately. Both local cuts are
+    // 24 fps. One seek per source frame is enough, even on a 120 Hz screen.
+    var frameIndex = Math.floor(target * vid.duration * 24);
+    pending = frameIndex ? Math.min(vid.duration - 0.02, (frameIndex + 0.5) / 24) : 0;
+    flush();
+  }
 
-  /* One animation frame drives everything this layer does. There used to be
-     two independent requestAnimationFrame loops - one scrubbing the video, one
-     moving the pointer light - which meant two callbacks per frame and two
-     loops that could drift out of step. The work is unchanged; it now happens
-     in a single pass. */
   var glowStep = null;
   function frame(now) {
     raf = 0;
-    if (doc.hidden || reduce.matches || failed) return;
-    videoStep();
+    if (doc.hidden || reduce.matches) return;
+    videoStep(now);
     var moving = glowStep && glowStep(now);
-    if ((ready && current !== target) || moving) ensureRunning();
+    if (current !== target || moving) ensureRunning();
   }
   function ensureRunning() {
-    if (!raf && !doc.hidden && !reduce.matches && !failed) raf = requestAnimationFrame(frame);
+    if (!raf && !doc.hidden && !reduce.matches) raf = requestAnimationFrame(frame);
   }
 
   doc.addEventListener('visibilitychange', function () {
     if (!doc.hidden) ensureRunning();
   });
   global.addEventListener('scroll', ensureRunning, { passive: true });
+  global.addEventListener('hashchange', ensureRunning);
   if (global.ResizeObserver) new ResizeObserver(ensureRunning).observe(doc.body);
 
-  /* A phone is portrait, so object-fit:cover on the 1920x996 landscape cut
-     shows only about a quarter of the frame width — a different picture from
-     the one on a desktop, and a still one at that. The narrow cut is a
-     portrait crop of the same footage, so the background is both
-     consistent and scrubbable on a phone. */
   var applied = '';
   function pick() {
     var k = narrow.matches ? 'narrow' : 'wide';
@@ -163,33 +147,47 @@
   }
 
   function start() {
-    if (reduce.matches || failed) return;
-    var changed = pick();
-    if (changed) teardown();
-    if (vid.readyState >= 2 && !changed) { activate(); ensureRunning(); return; }
+    if (reduce.matches) return;
+    ensureRunning();
+    if (saveData()) return;
+    if (!pick()) { activate(); return; }
+    teardown();
+    failed = false;
     vid.preload = 'auto';
     vid.load();
+    ensureRunning();
   }
 
-  /* The page opens on the hive, so the fetch starts at once. The poster is
-     the clip's own first frame, painted as the layer's background, so the
-     first thing drawn is already the environment — there is nothing else
-     behind it and nothing to swap in later. */
-  reduce.addEventListener('change', function () {
+  // The animation loop reads reduce.matches on each frame. Keep the event
+  // source separate and track the CSS visibility change too, for switches
+  // during a resize or an in-flight seek. Notify each consumer just once.
+  var lastMotion = reduce.matches;
+  var motionHandlers = [];
+  function syncMotion() {
+    var disabled = reduce.matches;
+    if (disabled === lastMotion) return;
+    lastMotion = disabled;
+    motionHandlers.forEach(function (handler) { handler(disabled); });
+  }
+  global.matchMedia(reduce.media).addEventListener('change', syncMotion);
+  var pilot = doc.getElementById('pilot');
+  if (global.ResizeObserver && pilot) new ResizeObserver(syncMotion).observe(pilot);
+  motionHandlers.push(function (disabled) {
     clearTimeout(rt);
-    if (!reduce.matches) { start(); return; }
+    if (!disabled) { start(); return; }
     teardown();
+    plane.style.transform = '';
+    lastPosition = -1;
+    current = target = 0;
     if (glowStep) { gOn = gTarget = 0; }
     if (!vid.hasAttribute('src')) return;
     applied = '';
-    current = target = 0;
     vid.pause();
     vid.removeAttribute('src');
     vid.load();
   });
 
-  if (doc.readyState === 'complete') start();
-  else global.addEventListener('load', start);
+  start();
 
   /* The hive answers the pointer with a soft light. No cell geometry: the
      honeycomb lives in the footage, and any grid drawn on top of it lines up
@@ -197,7 +195,7 @@
   var glow = layer.querySelector('.hive-glow');
   if (glow && !global.matchMedia('(pointer: coarse)').matches) {
     var gx = -9999, gy = -9999, cx = -9999, cy = -9999, gOn = 0, gTarget = 0;
-    var CONTENT = 'nav,.hero-left,.wrap,footer,#iModal,.fcard,.sb,.tfc,.phone-frame,.dslide';
+    var CONTENT = 'nav,.hero-left,.section-title,footer,dialog,.fcard,.ticket,.people,.phone-frame,.book,.invitation,.bubbles,.explain';
     var tick = 0;
     doc.addEventListener('mousemove', function (ev) {
       if (reduce.matches) return;
@@ -229,6 +227,7 @@
   }, { passive: true });
 
   global.HiveEnv = {
+    onMotionChange: function (handler) { motionHandlers.push(handler); },
     state: function () { return layer.dataset.state; },
     time: function () { return ready ? vid.currentTime : 0; },
     duration: function () { return vid.duration || 0; }

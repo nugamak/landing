@@ -1,0 +1,98 @@
+/* Site navigation and investor dialog shared by the two languages. */
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 14px;
+  color: #141417;
+  background: #ffe1ac;
+  border-radius: 12px;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none }
+section[tabindex="-1"]:focus, main:focus { outline: none }
+#navToggle { display: none }
+@media (min-width: 1171px) {
+  #navPanel :is([href="#trust"],[href="#fees"],[href="#telegram"],[href="#cta"]) { display: none }
+}
+@media (max-width: 1170px) {
+  #navToggle { display: grid; place-items: center }
+  #navToggle svg { width: 23px; stroke: currentColor; fill: none; stroke-width: 1.8 }
+  #navPanel {
+    display: none;
+    left: auto;
+    right: var(--edge);
+    top: var(--top);
+    transform: none;
+    width: min(320px, 90vw);
+    max-height: calc(100dvh - var(--top) - 16px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #eabb7c4a;
+    background: #141417;
+    box-shadow: 0 16px 70px #000b;
+    gap: 0;
+  }
+  #navPanel.expanded { display: grid }
+  #navPanel a { display: block; min-height: 44px; padding: 13px 15px; font-size: 15px }
+  #navPanel a:focus-visible { outline-offset: -2px }
+}
+@media (max-width: 480px) {
+  .telegram { width: 40px; height: 40px; justify-content: center; padding: 0 }
+  .telegram span { display: none }
+}
+.legal {
+  display: flex;
+  gap: 0 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 13px;
+  margin-top: 6px;
+  color: #d3c8b9;
+}
+.legal a { padding-block: 7px }
+.legal a:hover { color: var(--a) }
+#inquiry {
+  width: min(94vw, 490px);
+  max-height: calc(100dvh - 28px);
+  padding: 26px clamp(18px, 5vw, 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#inquiry h2 { font-size: 24px; letter-spacing: -.035em; padding-right: 44px; margin: 0 0 20px }
+#inquiry label { display: block; margin: 14px 0 6px; font-size: 14px; color: #eee2d0 }
+#inquiry :is(input, select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  color: #fff;
+  background: #0c0c0f;
+  border: 1px solid #917952;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+#inquiry :focus-visible { outline: 2px solid #ffe1ac; outline-offset: 3px }
+#inquiry p { margin: 12px 0 16px; font-size: 14px; line-height: 1.5; color: #ddd5cb }
+#inquiry #mError { color: #ffbba0 }
+#inquiry #mSuccess { font-size: 16px }
+#inquiry a { text-decoration: underline; text-underline-offset: 3px }
+#mBtn {
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #211608;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #ffe2af, #df9946);
+}
+#mBtn:disabled { opacity: .63; cursor: default }
+@media (max-width: 440px) {
+  .contact { margin-top: 14px }
+  .legal { margin: 3px auto 0; gap: 0 12px; max-width: 330px }
+  #cta .invitation { padding-top: clamp(110px, 17svh, 170px) }
+}
