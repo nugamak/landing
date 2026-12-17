@@ -28,13 +28,13 @@
   }
 
   /* The environment is an enhancement. Anything that says "not now" wins. */
-  if (reduce.matches || saveData()) return;
+  if (saveData()) return;
 
   var layer = doc.getElementById('hiveEnv');
   var vid = layer && layer.querySelector('video');
   if (!vid) return;
 
-  var ready = false, failed = false;
+  var ready = false, failed = false, rt = 0;
   var target = 0, current = 0, raf = 0;
   var pending = null, seeking = false, seekAt = 0;
 
@@ -54,7 +54,7 @@
   }
 
   function seek(t) {
-    if (!scrubbable()) return;
+    if (!ready || reduce.matches || !scrubbable()) return;
     t = Math.min(vid.duration - 0.02, Math.max(0, t));
     var now = (global.performance || Date).now();
     /* Time-boxed rather than a bare flag: a dropped 'seeked' event would
@@ -70,7 +70,11 @@
     if (pending != null) { var p = pending; pending = null; seek(p); }
   });
 
-  vid.addEventListener('error', function () { failed = true; teardown(); });
+  vid.addEventListener('error', function () {
+    if (!vid.hasAttribute('src')) return;
+    failed = true;
+    teardown();
+  });
 
   vid.addEventListener('loadeddata', function () {
     if (failed) return;
@@ -79,7 +83,7 @@
   });
 
   function activate() {
-    if (ready || !scrubbable()) return;
+    if (ready || reduce.matches || !scrubbable()) return;
     ready = true;
     layer.dataset.state = 'live';
     ensureRunning();
@@ -88,9 +92,11 @@
   function teardown() {
     ready = false;
     layer.dataset.state = 'off';
-    /* ready=false already idles videoStep; the driver keeps running only if
-       the pointer light still needs it */
-    if (raf && !glowStep) { cancelAnimationFrame(raf); raf = 0; }
+    seeking = false;
+    pending = null;
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (glow) glow.style.opacity = '0';
   }
 
   /* Seeking straight to the raw scroll position on every frame reads as
@@ -125,22 +131,26 @@
      in a single pass. */
   var glowStep = null;
   function frame(now) {
-    raf = requestAnimationFrame(frame);
+    raf = 0;
+    if (doc.hidden || reduce.matches || failed) return;
     videoStep();
-    if (glowStep) glowStep(now);
+    var moving = glowStep && glowStep(now);
+    if ((ready && current !== target) || moving) ensureRunning();
   }
   function ensureRunning() {
-    if (!raf) raf = requestAnimationFrame(frame);
+    if (!raf && !doc.hidden && !reduce.matches && !failed) raf = requestAnimationFrame(frame);
   }
 
   doc.addEventListener('visibilitychange', function () {
     if (!doc.hidden) ensureRunning();
   });
+  global.addEventListener('scroll', ensureRunning, { passive: true });
+  if (global.ResizeObserver) new ResizeObserver(ensureRunning).observe(doc.body);
 
   /* A phone is portrait, so object-fit:cover on the 1920x996 landscape cut
      shows only about a quarter of the frame width — a different picture from
      the one on a desktop, and a still one at that. The narrow cut is a
-     portrait crop of the same footage at 3.6 MB, so the background is both
+     portrait crop of the same footage, so the background is both
      consistent and scrubbable on a phone. */
   var applied = '';
   function pick() {
@@ -153,9 +163,10 @@
   }
 
   function start() {
+    if (reduce.matches || failed) return;
     var changed = pick();
-    if (changed) { ready = false; layer.dataset.state = 'off'; }
-    if (vid.readyState >= 2 && !changed) { activate(); return; }
+    if (changed) teardown();
+    if (vid.readyState >= 2 && !changed) { activate(); ensureRunning(); return; }
     vid.preload = 'auto';
     vid.load();
   }
@@ -164,6 +175,19 @@
      the clip's own first frame, painted as the layer's background, so the
      first thing drawn is already the environment — there is nothing else
      behind it and nothing to swap in later. */
+  reduce.addEventListener('change', function () {
+    clearTimeout(rt);
+    if (!reduce.matches) { start(); return; }
+    teardown();
+    if (glowStep) { gOn = gTarget = 0; }
+    if (!vid.hasAttribute('src')) return;
+    applied = '';
+    current = target = 0;
+    vid.pause();
+    vid.removeAttribute('src');
+    vid.load();
+  });
+
   if (doc.readyState === 'complete') start();
   else global.addEventListener('load', start);
 
@@ -171,14 +195,16 @@
      honeycomb lives in the footage, and any grid drawn on top of it lines up
      with nothing. */
   var glow = layer.querySelector('.hive-glow');
-  if (glow && !reduce.matches && !global.matchMedia('(pointer: coarse)').matches) {
+  if (glow && !global.matchMedia('(pointer: coarse)').matches) {
     var gx = -9999, gy = -9999, cx = -9999, cy = -9999, gOn = 0, gTarget = 0;
     var CONTENT = 'nav,.hero-left,.wrap,footer,#iModal,.fcard,.sb,.tfc,.phone-frame,.dslide';
     var tick = 0;
     doc.addEventListener('mousemove', function (ev) {
+      if (reduce.matches) return;
       gx = ev.clientX; gy = ev.clientY; gTarget = 1;
+      ensureRunning();
     }, { passive: true });
-    doc.addEventListener('mouseout', function () { gTarget = 0; }, { passive: true });
+    doc.addEventListener('mouseout', function () { gTarget = 0; ensureRunning(); }, { passive: true });
     glowStep = function (now) {
       if (gTarget && now - tick > 100) {
         tick = now;
@@ -189,16 +215,17 @@
       cx += (gx - cx) * 0.12;
       cy += (gy - cy) * 0.12;
       gOn += (gTarget - gOn) * 0.07;
-      if (gOn < 0.004) { glow.style.opacity = '0'; return; }
+      if (gOn < 0.004) { glow.style.opacity = '0'; return false; }
       glow.style.opacity = gOn.toFixed(3);
       glow.style.transform = 'translate3d(' + (cx - 260) + 'px,' + (cy - 260) + 'px,0)';
+      return Math.abs(gOn - gTarget) > 0.002 || Math.abs(gx - cx) + Math.abs(gy - cy) > 0.25;
     };
     ensureRunning();
   }
 
   global.addEventListener('resize', function () {
     clearTimeout(rt);
-    rt = setTimeout(function () { if (!failed) start(); }, 200);
+    rt = setTimeout(start, 200);
   }, { passive: true });
 
   global.HiveEnv = {

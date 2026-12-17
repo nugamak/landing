@@ -1,6 +1,12 @@
 {
+  "git": {
+    "deploymentEnabled": { "security/astra63-landing-20261212": false }
+  },
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/whitepaper.pdf", "destination": "/terms", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

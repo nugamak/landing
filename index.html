@@ -32,7 +32,9 @@ body.cust-cur{cursor:none;}
 ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:rgba(245,168,37,.25);border-radius:2px;}
 @media(pointer:coarse){body{cursor:auto;}#CUR,#CURL{display:none;}}
 #CUR{position:fixed;width:11px;height:11px;background:var(--g1);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 16px var(--g1),0 0 32px rgba(245,168,37,.5);}
-#CURL{position:fixed;width:30px;height:30px;border:1.5px solid rgba(245,168,37,.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:left .08s,top .08s;}
+#CURL{position:fixed;width:30px;height:30px;border:1.5px solid rgba(245,168,37,.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .08s;}
+#CUR,#CURL,.bee-el{top:0;left:0;}
+body:not(.cust-cur) #CUR,body:not(.cust-cur) #CURL{display:none;}
 .bee-el{position:fixed;pointer-events:none;z-index:99997;}
 nav{position:fixed;top:0;left:0;right:0;z-index:500;height:64px;padding:0 52px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(4,6,10,.97) 0%,rgba(4,6,10,.55) 100%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(245,168,37,.15);}
 .nlogo{display:flex;align-items:center;gap:11px;text-decoration:none;}
@@ -233,14 +235,13 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
 .flinks{display:flex;gap:22px;}
 .flinks a{font-size:11px;color:var(--mt);text-decoration:none;letter-spacing:1.5px;transition:color .3s;}
 .flinks a:hover{color:var(--g1);}
-.fr{font-size:11px;color:#5A4A32;letter-spacing:1px;}
+.fr{font-size:11px;color:#c0a472;background:#080502;letter-spacing:1px;}
 @keyframes fup{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .75s,transform .75s;}
 .rv.vis{opacity:1;transform:translateY(0);}
 /* MODAL */
 @keyframes mHalo{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
 @keyframes mFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes mProgBar{from{width:100%}to{width:0%}}
 #iModal.mOpen{display:flex!important;}
 @media(max-width:900px){
   nav{padding:0 18px;}.nav-ul{display:none;}#hero{height:100svh;}
@@ -333,11 +334,16 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
   .fr{font-size:11px;}
 
   /* Modal */
-  #mModal > div{padding:30px 20px!important;width:calc(100% - 24px)!important;}
+  #iModal > div{padding:30px 24px!important;width:calc(100% - 24px)!important;}
 }
 
+#iModal > div{max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;}
+#iModal input::placeholder,#iModal textarea::placeholder{color:#b4a387;opacity:1;}
+#iModal [tabindex="-1"]:focus{outline:2px solid #ffdda0;outline-offset:3px;}
+#iModal #mBtn:focus-visible{outline:3px solid #211407;outline-offset:-6px;}
+#iModal #mBtn[aria-disabled=true]{cursor:wait;}
 /* Убираем летающих пчёл и кастомный курсор на мобильных */
-@media(pointer:coarse){
+@media(pointer:coarse),(prefers-reduced-motion:reduce){
   .bee-el{display:none!important;}
   #CUR,#CURL{display:none!important;}
   body{cursor:auto!important;}
@@ -359,8 +365,8 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
          data-narrow="media/hive-env-mobile.mp4"
          data-narrow-poster="media/hive-env-mobile-poster.webp"></video>
 </div>
-<div id="CUR"></div>
-<div id="CURL"></div>
+<div id="CUR" aria-hidden="true"></div>
+<div id="CURL" aria-hidden="true"></div>
 
 <!-- GLOBAL HONEYCOMB BG -->
 
@@ -653,7 +659,7 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
         <!-- Dots + Counter -->
         <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
           <div id="deckDots" style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center;max-width:320px;"></div>
-          <div id="deckCounter" style="font-family:Orbitron,sans-serif;font-size:11px;color:rgba(245,168,37,.55);letter-spacing:3px;">1 / 12</div>
+          <div id="deckCounter" style="font-family:Orbitron,sans-serif;font-size:11px;color:#edbe74;background:#100b04;padding:2px 6px;border-radius:4px;letter-spacing:3px;">1 / 12</div>
         </div>
 
         <!-- Next -->
@@ -747,7 +753,7 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
     .tfc-link:hover{background:rgba(245,168,37,.25);box-shadow:0 0 14px rgba(245,168,37,.4);}
     .tfc-back-bio{font-size:11px;color:rgba(240,230,200,.85);line-height:1.7;text-shadow:0 1px 6px rgba(0,0,0,.8);}
     .tfc-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px;}
-    .tfc-tag{padding:3px 8px;background:rgba(245,168,37,.12);border:1px solid rgba(245,168,37,.3);font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1px;color:rgba(245,168,37,.8);}
+    .tfc-tag{padding:3px 8px;background:#30200b;border:1px solid rgba(245,168,37,.3);font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:1px;color:#ffd18b;}
     @media(max-width:900px){.team-flip-grid{grid-template-columns:repeat(2,1fr);}}
     @media(max-width:500px){.team-flip-grid{grid-template-columns:1fr 1fr;}}
     </style>
@@ -844,7 +850,7 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
       <div class="card-glow-wrap"><div class="fcard" style="text-align:center;padding:44px 32px;">
         <div style="font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:3px;color:#FFD166;margin-bottom:14px;" data-k="cm3t">PREMIUM</div>
         <div style="font-family:'Orbitron',sans-serif;font-size:38px;font-weight:800;color:#FFD166;margin-bottom:12px;">7%</div>
-        <div style="font-size:12px;color:var(--ml);" data-k="cm3d">Lowest fee plus boosted visibility and unlimited orders</div>
+        <div style="font-size:12px;color:var(--ml);" data-k="cm3d">Lowest fee. Daily order and bid limits depend on service settings.</div>
       </div></div>
     </div>
   </div>
@@ -916,7 +922,8 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
   <p class="ctas" data-k="csub">Non-custodial. On-chain. Telegram-native. Zero middlemen.</p>
   <div class="ctabs">
     <a href="https://t.me/OTCHiveBot" target="_blank" rel="noopener noreferrer" class="btn-gold honey-launch" style="padding:17px 40px;font-size:12px;">🐝 <span data-k="cb1">Open Mini App</span></a>
-    <a href="#" onclick="openModal();return false;" class="btn-out honey-investor" style="margin-right:12px;">📩 <span data-k="cb2">Стать инвестором</span></a><a href="/whitepaper.pdf" target="_blank" rel="noopener noreferrer" class="btn-out honey-paper">📄 Read Whitepaper</a>
+    <a href="#" onclick="openModal();return false;" class="btn-out honey-investor" style="margin-right:12px;">📩 <span data-k="cb2">Стать инвестором</span></a>
+    <a href="/terms#escrow" class="btn-out honey-paper">📄 <span data-k="guide">Escrow rules (EN)</span></a>
   </div>
   <p class="ctameta">Telegram: <a href="https://t.me/OTCHive">@OTCHive</a> · <a href="mailto:info@otchive.com">info@otchive.com</a></p>
 </section>
@@ -932,8 +939,8 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
       <a href="#deck" data-k="nd">Deck</a>
       <a href="#team" data-k="nt">Team</a>
       <a href="https://t.me/OTCHive" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a href="https://www.otchive.com/terms" data-k="fterms">Terms</a>
-      <a href="https://www.otchive.com/privacy" data-k="fpriv">Privacy</a>
+      <a href="/terms" data-k="fterms">Terms (draft)</a>
+      <a href="/privacy" data-k="fpriv">Privacy (draft)</a>
       <a href="https://t.me/OTCHiveSupport_Bot" target="_blank" rel="noopener noreferrer" data-k="fsup">Support</a>
     </div>
     <div class="fr">© 2026 OTCHive · TON Blockchain · <span data-k="conf">Confidential</span></div>
@@ -950,28 +957,27 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
       </div>
       <div>
         <div style="font-family:Orbitron,sans-serif;font-size:14px;font-weight:900;letter-spacing:3px;color:#F5A825;text-shadow:0 0 20px rgba(245,168,37,.5);">OTCHive</div>
-        <div id="mInvTag" style="font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:#8A7A52;margin-top:3px;">INVESTOR INQUIRY</div>
+        <div id="mInvTag" style="font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:#c0a472;margin-top:3px;">INVESTOR INQUIRY</div>
       </div>
     </div>
     <h3 id="mTitle" style="font-family:Orbitron,sans-serif;font-size:18px;font-weight:700;color:#FFD166;margin-bottom:8px;text-shadow:0 0 30px rgba(255,209,102,.3);" data-k="mtitle">Become an Investor</h3>
-    <p id="mSub" style="font-size:12px;color:#8A7A52;margin-bottom:30px;line-height:1.65;">Fill the form — we will contact you within 24 hours</p>
-    <div id="mSuccess" role="status" aria-live="polite" style="display:none;text-align:center;padding:40px 0;">
+    <p id="mSub" style="font-size:12px;color:#c0a472;margin-bottom:30px;line-height:1.65;">Fill the form — we will contact you within 24 hours</p>
+    <div id="mSuccess" tabindex="-1" role="status" aria-live="polite" style="display:none;text-align:center;padding:40px 0;">
       <div style="font-size:56px;animation:mFloat 3s ease-in-out infinite;display:block;margin-bottom:20px;">🐝</div>
       <div id="mSucTxt" style="font-family:Orbitron,sans-serif;font-size:16px;color:#F5A825;letter-spacing:2px;text-shadow:0 0 20px rgba(245,168,37,.5);">Заявка отправлена!</div>
-      <div id="mSucSub" style="font-size:12px;color:#8A7A52;margin-top:10px;letter-spacing:1px;">Мы свяжемся с вами в ближайшее время</div>
-      <div style="margin-top:24px;height:3px;background:rgba(245,168,37,.15);border-radius:2px;overflow:hidden;"><div id="mProg" style="height:100%;background:linear-gradient(90deg,#E8943A,#F5A825,#FFD166);animation:mProgBar 4s linear forwards;"></div></div>
+      <div id="mSucSub" style="font-size:12px;color:#c0a472;margin-top:10px;letter-spacing:1px;">Мы свяжемся с вами в ближайшее время</div>
     </div>
     <form id="mForm" onsubmit="submitInvestor(event)" style="display:flex;flex-direction:column;gap:18px;">
       <div>
-        <label id="lName" style="display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:rgba(245,168,37,.65);margin-bottom:8px;">NAME *</label>
+        <label for="fName" id="lName" style="display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:rgba(245,168,37,.65);margin-bottom:8px;">NAME *</label>
         <input id="fName" type="text" name="name" autocomplete="name" required placeholder="Ada Lovelace" style="width:100%;background:rgba(245,168,37,.05);border:1px solid rgba(245,168,37,.2);color:#F0E6C8;font-family:'Exo 2',sans-serif;font-size:14px;padding:13px 16px;outline:none;transition:border-color .25s,box-shadow .25s;box-sizing:border-box;" onfocus="this.style.borderColor='rgba(245,168,37,.65)';this.style.boxShadow='0 0 16px rgba(245,168,37,.12)'" onblur="this.style.borderColor='rgba(245,168,37,.2)';this.style.boxShadow='none'">
       </div>
       <div>
-        <label id="lEmail" style="display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:rgba(245,168,37,.65);margin-bottom:8px;">EMAIL *</label>
+        <label for="fEmail" id="lEmail" style="display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:rgba(245,168,37,.65);margin-bottom:8px;">EMAIL *</label>
         <input id="fEmail" type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false" required placeholder="you@example.com" style="width:100%;background:rgba(245,168,37,.05);border:1px solid rgba(245,168,37,.2);color:#F0E6C8;font-family:'Exo 2',sans-serif;font-size:14px;padding:13px 16px;outline:none;transition:border-color .25s,box-shadow .25s;box-sizing:border-box;" onfocus="this.style.borderColor='rgba(245,168,37,.65)';this.style.boxShadow='0 0 16px rgba(245,168,37,.12)'" onblur="this.style.borderColor='rgba(245,168,37,.2)';this.style.boxShadow='none'">
       </div>
       <div>
-        <label id="lAmount" style="display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:rgba(245,168,37,.65);margin-bottom:8px;">INVESTMENT AMOUNT</label>
+        <label for="fAmount" id="lAmount" style="display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:rgba(245,168,37,.65);margin-bottom:8px;">INVESTMENT AMOUNT</label>
         <select id="fAmount" style="width:100%;background:#0F0A03;border:1px solid rgba(245,168,37,.2);color:#F0E6C8;font-family:'Exo 2',sans-serif;font-size:14px;padding:13px 16px;outline:none;transition:border-color .25s,box-shadow .25s;box-sizing:border-box;cursor:pointer;" onfocus="this.style.borderColor='rgba(245,168,37,.65)';this.style.boxShadow='0 0 16px rgba(245,168,37,.12)'" onblur="this.style.borderColor='rgba(245,168,37,.2)';this.style.boxShadow='none'">
           <option value="" id="oSelect" style="background:#0F0A03;">Select range</option>
           <option value="1k-10k" style="background:#0F0A03;">$1,000 – $10,000</option>
@@ -982,15 +988,15 @@ footer{border-top:1px solid rgba(245,168,37,.12);padding:36px 52px;background:rg
         </select>
       </div>
       <div>
-        <label id="lMsg" style="display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:rgba(245,168,37,.65);margin-bottom:8px;">MESSAGE</label>
+        <label for="fMsg" id="lMsg" style="display:block;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:3px;color:rgba(245,168,37,.65);margin-bottom:8px;">MESSAGE</label>
         <textarea id="fMsg" rows="3" placeholder="Tell us about yourself, or ask a question…" style="width:100%;background:rgba(245,168,37,.05);border:1px solid rgba(245,168,37,.2);color:#F0E6C8;font-family:'Exo 2',sans-serif;font-size:14px;padding:13px 16px;outline:none;resize:vertical;transition:border-color .25s,box-shadow .25s;box-sizing:border-box;" onfocus="this.style.borderColor='rgba(245,168,37,.65)';this.style.boxShadow='0 0 16px rgba(245,168,37,.12)'" onblur="this.style.borderColor='rgba(245,168,37,.2)';this.style.boxShadow='none'"></textarea>
       </div>
-      <div id="mError" role="alert" aria-live="assertive" style="display:none;background:rgba(220,50,50,.1);border:1px solid rgba(220,80,80,.35);color:#f87171;font-size:12px;padding:11px 15px;line-height:1.5;border-radius:3px;"></div>
+      <div id="mError" tabindex="-1" role="alert" aria-live="assertive" style="display:none;background:rgba(220,50,50,.1);border:1px solid rgba(220,80,80,.35);color:#f87171;font-size:12px;padding:11px 15px;line-height:1.5;border-radius:3px;"></div>
       <button id="mBtn" type="submit" style="background:linear-gradient(135deg,#E8943A 0%,#F5A825 50%,#FFD166 100%);background-size:200%;animation:gshift 3s ease infinite;color:#080502;font-family:Orbitron,sans-serif;font-size:11px;font-weight:800;letter-spacing:2.5px;padding:16px 32px;border:none;cursor:pointer;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);transition:box-shadow .3s,opacity .2s;text-transform:uppercase;margin-top:4px;position:relative;overflow:hidden;" onmouseover="this.style.boxShadow='0 0 48px rgba(245,168,37,.8)'" onmouseout="this.style.boxShadow='0 0 26px rgba(245,168,37,.48)'">
         <span style="position:absolute;inset:0;background:rgba(255,255,255,.18);transform:translateX(-110%);transition:transform .4s;pointer-events:none;" id="mShine"></span>
         🐝 <span id="mBtnTxt">Submit Request</span>
       </button>
-      <p id="mPrivNote" style="font-size:11px;color:#5A4A32;text-align:center;line-height:1.6;">Данные отправляются на <span style="color:rgba(245,168,37,.65);"><a href="mailto:info@otchive.com" style="color:rgba(245,168,37,.65);">info@otchive.com</a></span> через Formspree</p>
+      <p id="mPrivNote" style="font-size:11px;color:#c0a472;text-align:center;line-height:1.6;">Данные отправляются на <span style="color:rgba(245,168,37,.65);"><a href="mailto:info@otchive.com" style="color:rgba(245,168,37,.65);">info@otchive.com</a></span> через Formspree</p>
     </form>
   </div>
 </div>
@@ -1030,7 +1036,7 @@ ru:{
   ai6:"Матчинг контрагентов (в дорожной карте): на основе Trust Score.",
   reye:"Бизнес Модель",rt1:"3 потока выручки.",rt2:"Растут с каждой сделкой.",
   rn1:"Комиссия за транзакцию",rd1:"10% Free · 8% Trust ≥ 8.0 · 7% Premium.",
-  rn2:"Premium · $30/month",rd2:"Безлимитные заказы, сниженная комиссия, AI-переводчик.",
+  rn2:"Premium · $30/month",rd2:"Сниженная комиссия. Возможны дневные лимиты заказов и откликов.",
   rn3:"Буст и Видимость",rd3:"Продвижение заказов, выделение профиля, приоритет в ленте.",
   ph1:"Сценарий",ph2:"Сделок/день",ph3:"Ср. чек",ph4:"Год. выручка",
   pr1:"Консервативный",pr2:"Базовый MVP",pr3:"Целевой",pr4:"Потенциал",
@@ -1047,12 +1053,12 @@ ru:{
   cmeye:"Прозрачные комиссии",cmt1:"Одна комиссия.",cmt2:"Без скрытых платежей.",
   cm1t:"FREE",cm1d:"Стандартная комиссия эскроу за завершённую сделку",
   cm2t:"TRUST SCORE 8+",cm2d:"Заработана репутацией — подписка не нужна",
-  cm3t:"PREMIUM",cm3d:"Минимальная комиссия плюс буст видимости и безлимит заказов",
+  cm3t:"PREMIUM",cm3d:"Минимальная комиссия. Дневные лимиты заказов и откликов зависят от настроек сервиса.",
   treye:"Слой репутации",trt1:"Trust Score",trt2:"0.0 — 10.0",
   trsub:"Строится из верификации, завершённых эскроу-сделок, отзывов и истории аккаунта. Считается на бэкенде — подделать невозможно.",
   wteye:"Нативная дистрибуция",wtt1:"Почему",
   wt1:"Без регистрации",wt2:"Без email",wt3:"Без паролей",wt4:"Нативный workflow мессенджера",wt5:"Мгновенная коммуникация",
-  fterms:"Условия",fpriv:"Приватность",fsec:"Безопасность",fsup:"Поддержка",
+  guide:"Правила эскроу (EN)",fterms:"Условия (проект)",fpriv:"Приватность (проект)",fsec:"Безопасность",fsup:"Поддержка",
   wn1d:"= Дистрибуция. Без установки. Платформа работает внутри приложения, которое люди открывают каждый день.",
   wn2d:"= Платежи. fees from ~$0.01. Готовая инфраструктура для микро-транзакций в эскроу.",
   wn3d:"= Недостающий слой. TON-нативного эскроу с Telegram UX не существует. <strong style=\"color:var(--g1);\">OTCHive закрывает пробел.</strong>",
@@ -1121,7 +1127,7 @@ en:{
   ai6:"Counterparty matching (roadmap): Trust-score-based.",
   reye:"Business Model",rt1:"3 revenue streams.",rt2:"Growing with every deal.",
   rn1:"Transaction Fee",rd1:"10% Free · 8% Trust ≥ 8.0 · 7% Premium.",
-  rn2:"Premium · $30/month",rd2:"Unlimited orders, lower commission, AI translator.",
+  rn2:"Premium · $30/month",rd2:"Lower commission. Daily order and bid limits may apply.",
   rn3:"Boost & Visibility",rd3:"Order boosts, profile highlights, priority feed placement.",
   ph1:"Scenario",ph2:"Deals/day",ph3:"Avg check",ph4:"Annual revenue",
   pr1:"Conservative",pr2:"Base MVP",pr3:"Target",pr4:"Potential",
@@ -1138,12 +1144,12 @@ en:{
   cmeye:"Transparent Pricing",cmt1:"One fee.",cmt2:"No hidden costs.",
   cm1t:"FREE",cm1d:"Standard escrow fee per completed deal",
   cm2t:"TRUST SCORE 8+",cm2d:"Earned through verified reputation — no subscription needed",
-  cm3t:"PREMIUM",cm3d:"Lowest fee plus boosted visibility and unlimited orders",
+  cm3t:"PREMIUM",cm3d:"Lowest fee. Daily order and bid limits depend on service settings.",
   treye:"Reputation Layer",trt1:"Trust Score",trt2:"0.0 — 10.0",
   trsub:"Built from verified identity, completed escrow deals, reviews and account history. Computed on the backend — impossible to fake.",
   wteye:"Native Distribution",wtt1:"Why",
   wt1:"No registration",wt2:"No email",wt3:"No passwords",wt4:"Native messenger workflow",wt5:"Instant communication",
-  fterms:"Terms",fpriv:"Privacy",fsec:"Security",fsup:"Support",
+  guide:"Escrow rules (EN)",fterms:"Terms (draft)",fpriv:"Privacy (draft)",fsec:"Security",fsup:"Support",
   wneye:"Why Now",wnp:"Right Product.",wnt:"Right Time.",
   wn1d:"= Distribution. Zero install. The platform runs inside an app people already open daily.",
   wn2d:"= Payments. fees from ~$0.01. Mainstream-ready infrastructure for micro-transaction escrow.",
@@ -1188,6 +1194,7 @@ function sL(l){
   document.documentElement.lang=l;
   document.querySelectorAll("[data-k]").forEach(el=>{const v=TR[l][el.getAttribute("data-k")];if(v!==undefined)el.innerHTML=v;});
   const ru=l==='ru';
+  document.querySelector('#iModal button').setAttribute('aria-label',ru?'Закрыть':'Close');
   document.getElementById('mTitle').textContent=ru?'Стать инвестором':'Become an Investor';
   document.getElementById('mSub').textContent=ru?'Заполните форму — мы свяжемся с вами в течение 24 часов':'Fill the form — we will contact you within 24 hours';
   document.getElementById('lName').textContent=(ru?'ИМЯ':'NAME')+' *';
@@ -1203,46 +1210,98 @@ function sL(l){
     :'Data is sent to <span style="color:rgba(245,168,37,.65);">info@otchive.com</span> via Formspree';
 }
 sL("en");
-/* CURSOR */
-const CUR=document.getElementById("CUR"),CURL=document.getElementById("CURL");
-let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
-document.addEventListener("mousemove",e=>{if(!document.body.classList.contains('cust-cur'))document.body.classList.add('cust-cur');mx=e.clientX;my=e.clientY;CUR.style.left=mx+"px";CUR.style.top=my+"px";});
-(function al(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;CURL.style.left=rx+"px";CURL.style.top=ry+"px";requestAnimationFrame(al);})();
-/* BEE TRAIL - desktop only */
-if(window.matchMedia('(pointer:fine)').matches){
-const BS=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 52" width="36" height="44"><defs><radialGradient id="bg1" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#FFD166"/><stop offset="50%" stop-color="#F5A825"/><stop offset="100%" stop-color="#C97A10"/></radialGradient><radialGradient id="hg1" cx="45%" cy="38%" r="55%"><stop offset="0%" stop-color="#FFD166"/><stop offset="100%" stop-color="#E8943A"/></radialGradient><radialGradient id="wg1" cx="40%" cy="25%" r="65%"><stop offset="0%" stop-color="rgba(210,235,255,.95)"/><stop offset="100%" stop-color="rgba(140,190,255,.15)"/></radialGradient></defs><ellipse cx="9" cy="18" rx="9" ry="6" fill="url(#wg1)" transform="rotate(-30,9,18)" opacity=".9"/><ellipse cx="8" cy="26" rx="6.5" ry="4" fill="url(#wg1)" transform="rotate(-18,8,26)" opacity=".7"/><ellipse cx="35" cy="18" rx="9" ry="6" fill="url(#wg1)" transform="rotate(30,35,18)" opacity=".9"/><ellipse cx="36" cy="26" rx="6.5" ry="4" fill="url(#wg1)" transform="rotate(18,36,26)" opacity=".7"/><ellipse cx="22" cy="33" rx="9.5" ry="13" fill="url(#bg1)"/><path d="M12.8 26 Q22 24 31.2 26" fill="none" stroke="#1a0800" stroke-width="3.2" opacity=".72" stroke-linecap="round"/><path d="M12.4 31.5 Q22 29.5 31.6 31.5" fill="none" stroke="#1a0800" stroke-width="3.2" opacity=".72" stroke-linecap="round"/><path d="M12.8 37 Q22 35 31.2 37" fill="none" stroke="#1a0800" stroke-width="2.8" opacity=".62" stroke-linecap="round"/><ellipse cx="22" cy="16" rx="8.5" ry="8" fill="url(#hg1)"/><ellipse cx="17.5" cy="14.5" rx="2.8" ry="3.2" fill="#1a0800"/><ellipse cx="26.5" cy="14.5" rx="2.8" ry="3.2" fill="#1a0800"/><circle cx="16.8" cy="13.5" r=".9" fill="rgba(255,255,255,.85)"/><circle cx="25.8" cy="13.5" r=".9" fill="rgba(255,255,255,.85)"/><path d="M19 9 Q15 4.5 11.5 2" stroke="#C97A10" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M25 9 Q29 4.5 32.5 2" stroke="#C97A10" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="11" cy="1.8" r="2.2" fill="#F5A825"/><circle cx="33" cy="1.8" r="2.2" fill="#F5A825"/><path d="M21 46 Q22 50 23 46" stroke="#C97A10" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`;
-const NB=9;const bees=[];const trail=Array.from({length:NB},()=>({x:-400,y:-400}));
-for(let i=0;i<NB;i++){const el=document.createElement("div");el.className="bee-el";el.style.cssText="position:fixed;pointer-events:none;z-index:99997;";el.innerHTML=BS;document.body.appendChild(el);bees.push(el);}
-let bf=0;
-(function ab(){bf++;trail[0]={x:mx,y:my};for(let i=1;i<NB;i++){trail[i]={x:trail[i].x+(trail[i-1].x-trail[i].x)*.17,y:trail[i].y+(trail[i-1].y-trail[i].y)*.17};}for(let i=0;i<NB;i++){const b=bees[i];const w=Math.sin(bf*.07+i*1.3)*5;const sc=(1-i*.055)*(.83+Math.abs(Math.sin(bf*.1+i*.9))*.17);let rot=0;if(i>0){const dx=trail[i-1].x-trail[i].x,dy=trail[i-1].y-trail[i].y;rot=Math.atan2(dy,dx)*180/Math.PI+90;}b.style.left=trail[i].x+"px";b.style.top=(trail[i].y+w)+"px";b.style.opacity=Math.max(0,(1-i/NB)*.9).toString();b.style.transform=`translate(-50%,-50%) scale(${sc}) rotate(${rot}deg)`;}requestAnimationFrame(ab);})();
-/* END BEE TRAIL */
-}
+/* Keep the pointer decoration dormant unless a mouse is moving. */
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+(function(){
+  const fine=matchMedia('(pointer: fine)');
+  const cursor=document.getElementById('CUR');
+  const ring=document.getElementById('CURL');
+  const BS=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 52" width="36" height="44"><defs><radialGradient id="bg1" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#FFD166"/><stop offset="50%" stop-color="#F5A825"/><stop offset="100%" stop-color="#C97A10"/></radialGradient><radialGradient id="hg1" cx="45%" cy="38%" r="55%"><stop offset="0%" stop-color="#FFD166"/><stop offset="100%" stop-color="#E8943A"/></radialGradient><radialGradient id="wg1" cx="40%" cy="25%" r="65%"><stop offset="0%" stop-color="rgba(210,235,255,.95)"/><stop offset="100%" stop-color="rgba(140,190,255,.15)"/></radialGradient></defs><ellipse cx="9" cy="18" rx="9" ry="6" fill="url(#wg1)" transform="rotate(-30,9,18)" opacity=".9"/><ellipse cx="8" cy="26" rx="6.5" ry="4" fill="url(#wg1)" transform="rotate(-18,8,26)" opacity=".7"/><ellipse cx="35" cy="18" rx="9" ry="6" fill="url(#wg1)" transform="rotate(30,35,18)" opacity=".9"/><ellipse cx="36" cy="26" rx="6.5" ry="4" fill="url(#wg1)" transform="rotate(18,36,26)" opacity=".7"/><ellipse cx="22" cy="33" rx="9.5" ry="13" fill="url(#bg1)"/><path d="M12.8 26 Q22 24 31.2 26" fill="none" stroke="#1a0800" stroke-width="3.2" opacity=".72" stroke-linecap="round"/><path d="M12.4 31.5 Q22 29.5 31.6 31.5" fill="none" stroke="#1a0800" stroke-width="3.2" opacity=".72" stroke-linecap="round"/><path d="M12.8 37 Q22 35 31.2 37" fill="none" stroke="#1a0800" stroke-width="2.8" opacity=".62" stroke-linecap="round"/><ellipse cx="22" cy="16" rx="8.5" ry="8" fill="url(#hg1)"/><ellipse cx="17.5" cy="14.5" rx="2.8" ry="3.2" fill="#1a0800"/><ellipse cx="26.5" cy="14.5" rx="2.8" ry="3.2" fill="#1a0800"/><circle cx="16.8" cy="13.5" r=".9" fill="rgba(255,255,255,.85)"/><circle cx="25.8" cy="13.5" r=".9" fill="rgba(255,255,255,.85)"/><path d="M19 9 Q15 4.5 11.5 2" stroke="#C97A10" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M25 9 Q29 4.5 32.5 2" stroke="#C97A10" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="11" cy="1.8" r="2.2" fill="#F5A825"/><circle cx="33" cy="1.8" r="2.2" fill="#F5A825"/><path d="M21 46 Q22 50 23 46" stroke="#C97A10" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>`;
+  const trail=[];
+  let x=0,y=0,lastMove=0,frame=0;
+  function clearTrail(){
+    cancelAnimationFrame(frame);
+    frame=0;
+    for(const bee of trail) bee.el.remove();
+    trail.length=0;
+  }
+  function stop(){
+    clearTrail();
+    document.body.classList.remove('cust-cur');
+  }
+  function draw(now){
+    const age=now-lastMove;
+    if(age>=650){clearTrail();return;}
+    const fade=Math.min(1,(650-age)/300);
+    let tx=x,ty=y;
+    for(let i=0;i<trail.length;i++){
+      const bee=trail[i],dx=tx-bee.x,dy=ty-bee.y;
+      bee.x+=dx*(i===0?1:.17);
+      bee.y+=dy*(i===0?1:.17);
+      const w=Math.sin(now*.0042+i*1.3)*5;
+      const scale=(1-i*.055)*(.83+Math.abs(Math.sin(now*.006+i*.9))*.17);
+      const rot=i===0?0:Math.atan2(dy,dx)*180/Math.PI+90;
+      bee.el.style.opacity=String((1-i/trail.length)*.9*fade);
+      bee.el.style.transform='translate3d('+bee.x+'px,'+(bee.y+w)+'px,0) translate(-50%,-50%) scale('+scale+') rotate('+rot+'deg)';
+      tx=bee.x;ty=bee.y;
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  document.addEventListener('pointermove',ev=>{
+    if(ev.pointerType!=='mouse'||!fine.matches||reducedMotion.matches){stop();return;}
+    x=ev.clientX;y=ev.clientY;
+    document.body.classList.add('cust-cur');
+    cursor.style.transform=ring.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
+    if(ev.target.closest('a,button,input,textarea,select,h1,h2,h3,p,#iModal')){
+      clearTrail();return;
+    }
+    if(!trail.length){
+      for(let i=0;i<9;i++){
+        const el=document.createElement('div');
+        el.className='bee-el';
+        el.setAttribute('aria-hidden','true');
+        el.innerHTML=BS;
+        document.body.appendChild(el);
+        trail.push({el,x,y});
+      }
+    }
+    lastMove=performance.now();
+    if(!frame) frame=requestAnimationFrame(draw);
+  },{passive:true});
+  fine.addEventListener('change',stop);
+  reducedMotion.addEventListener('change',stop);
+  document.addEventListener('visibilitychange',stop);
+  document.documentElement.addEventListener('pointerleave',stop);
+  window.addEventListener('blur',stop);
+})();
 /* SCROLL REVEAL */
 const io=new IntersectionObserver(ents=>{ents.forEach(e=>{if(e.isIntersecting)e.target.classList.add("vis");});},{threshold:.08});
 document.querySelectorAll(".rv").forEach(r=>io.observe(r));
 /* COUNTERS */
-function counter(el,v,s,p){if(!el)return;const t0=performance.now();(function t(n){const pv=Math.min((n-t0)/1600,1),ev=v*(1-Math.pow(1-pv,3));el.textContent=(p||"")+(ev%1===0?Math.floor(ev):ev.toFixed(1))+s;if(pv<1)requestAnimationFrame(t);})(t0);}
+function counter(el,v,s,p){if(!el)return;const t0=performance.now();(function t(n){const pv=reducedMotion.matches?1:Math.min((n-t0)/1600,1),ev=v*(1-Math.pow(1-pv,3));el.textContent=(p||"")+(ev%1===0?Math.floor(ev):ev.toFixed(1))+s;if(pv<1)requestAnimationFrame(t);})(t0);}
 [["hn1",8.2,"B","$"],["hn2",35,"M+"],["hn3",67,"%"]].forEach(([id,v,s,p])=>counter(document.getElementById(id),v,s,p));
 const sio=new IntersectionObserver(ents=>{ents.forEach(e=>{if(!e.isIntersecting)return;sio.unobserve(e.target);[["sb1",8.2,"B","$"],["sb2",35,"M+"],["sb3",67,"%"],["sb4",2.3,"B","$"]].forEach(([id,v,s,p])=>counter(document.getElementById(id),v,s,p));});},{threshold:.4});
 const sbEl=document.querySelector(".sbar");if(sbEl)sio.observe(sbEl);
 /* NAV GLITCH */
 const nl=document.querySelector(".nlogo-t");
-const _rm=window.matchMedia("(prefers-reduced-motion: reduce)");
-if(nl&&!_rm.matches)setInterval(()=>{nl.style.textShadow=`${(Math.random()*4-2).toFixed(1)}px 0 rgba(245,168,37,.9),${(Math.random()*4-2).toFixed(1)}px 0 rgba(232,148,58,.6),0 0 26px rgba(245,168,37,.7)`;setTimeout(()=>{nl.style.textShadow="0 0 22px rgba(245,168,37,.5)";},90);},4200);
+if(nl)setInterval(()=>{if(reducedMotion.matches || document.hidden)return;nl.style.textShadow=`${(Math.random()*4-2).toFixed(1)}px 0 rgba(245,168,37,.9),${(Math.random()*4-2).toFixed(1)}px 0 rgba(232,148,58,.6),0 0 26px rgba(245,168,37,.7)`;setTimeout(()=>{nl.style.textShadow="0 0 22px rgba(245,168,37,.5)";},90);},4200);
 /* MODAL */
-let _modalReturn=null;
+let _modalReturn=null, investorRequest=null;
 function _focusables(m){return [...m.querySelectorAll('button,input,select,textarea,a[href]')].filter(e=>!e.disabled&&e.offsetParent!==null);}
 function openModal(){
   const m=document.getElementById('iModal');
   _modalReturn=document.activeElement;
   m.style.display='flex';
-  setTimeout(()=>{m.classList.add('mOpen');const f=_focusables(m)[1]||_focusables(m)[0];if(f)f.focus();},10);
+  m.classList.add('mOpen');
+  document.getElementById('fName').focus();
   document.body.style.overflow='hidden';
 }
 function closeModal(){
   const m=document.getElementById('iModal');
   if(m.style.display==='none')return;
   m.style.display='none';m.classList.remove('mOpen');document.body.style.overflow='';
+  if(investorRequest) investorRequest.abort();
+  investorRequest=null;
   resetModal();
   if(_modalReturn&&_modalReturn.focus)_modalReturn.focus();
   _modalReturn=null;
@@ -1253,7 +1312,11 @@ document.addEventListener('keydown',e=>{
   if(!m||m.style.display!=='flex')return;
   const f=_focusables(m); if(!f.length)return;
   const first=f[0],last=f[f.length-1];
-  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  if(!f.includes(document.activeElement)){
+    e.preventDefault();
+    const retry=document.activeElement.id==='mError'&&!e.shiftKey;
+    (retry?document.getElementById('mBtn'):e.shiftKey?last:first).focus();
+  } else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
 });
 
@@ -1279,44 +1342,63 @@ document.addEventListener('keydown',e=>{
   });
   window.addEventListener('resize',()=>{if(window.innerWidth>900&&!panel.hidden)setOpen(false);});
 })();
-function resetModal(){document.getElementById('mForm').style.display='flex';document.getElementById('mSuccess').style.display='none';document.getElementById('mError').style.display='none';['fName','fEmail','fMsg'].forEach(id=>{document.getElementById(id).value='';});document.getElementById('fAmount').value='';const btn=document.getElementById('mBtn');btn.disabled=false;btn.style.opacity='1';const isRu=document.querySelector('.lb.on')&&document.querySelector('.lb.on').textContent==='RU';document.getElementById('mBtnTxt').textContent=isRu?'Отправить заявку':'Submit Request';}
+function setSending(sending){
+  const ru=document.documentElement.lang==='ru';
+  const btn=document.getElementById('mBtn');
+  btn.setAttribute('aria-disabled',String(sending));
+  btn.setAttribute('aria-busy',String(sending));
+  document.getElementById('mBtnTxt').textContent=sending
+    ?(ru?'Отправляется...':'Sending...')
+    :(ru?'Отправить заявку':'Submit Request');
+}
+function resetModal(){
+  const form=document.getElementById('mForm');
+  form.reset();
+  form.style.display='flex';
+  document.getElementById('mSuccess').style.display='none';
+  document.getElementById('mError').style.display='none';
+  setSending(false);
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-function submitInvestor(e){
+async function submitInvestor(e){
   e.preventDefault();
-  const isRu=document.querySelector('.lb.on')&&document.querySelector('.lb.on').textContent==='RU';
+  if(investorRequest) return;
+  const ru=document.documentElement.lang==='ru';
   const name=document.getElementById('fName').value.trim(),email=document.getElementById('fEmail').value.trim();
   const amount=document.getElementById('fAmount').value||'Не указано',msg=document.getElementById('fMsg').value.trim()||'—';
-  console.log('%c🐝 OTCHive — INVESTOR INQUIRY','color:#F5A825;font-weight:bold;font-size:14px');
-  console.table({Name:name,Email:email,'Investment Amount':amount,Message:msg});
-  const btn=document.getElementById('mBtn');btn.disabled=true;btn.style.opacity='.65';
-  document.getElementById('mBtnTxt').textContent=isRu?'Отправляется...':'Sending...';
-  document.getElementById('mError').style.display='none';
-  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  // FORMSPREE INTEGRATION
-  // 1. Зарегистрируйтесь на formspree.io
-  // 2. Создайте форму → получите ID вида "xpwzrqkb"
-  // 3. Замените xjgjvogn ниже на ваш реальный ID
-  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  const FORMSPREE_ID='xjgjvogn';
+  const request=new AbortController();
+  investorRequest=request;
+  setSending(true);
+  const error=document.getElementById('mError');
+  error.style.display='none';
   const payload={name,email,investment_amount:amount,message:msg,_subject:'🐝 OTCHive: Новая заявка инвестора от '+name,_replyto:email};
-  if(FORMSPREE_ID!=='YOUR_FORM_ID'){
-    fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
-    .then(r=>r.json()).then(d=>{if(d.ok||d.next)showSuccess();else showMError(isRu?'Ошибка сервера. Напишите на info@otchive.com':'Server error. Email info@otchive.com');})
-    .catch(()=>showMError(isRu?'Нет соединения. Напишите на info@otchive.com':'No connection. Email info@otchive.com'))
-    .finally(()=>{btn.disabled=false;btn.style.opacity='1';});
-  } else {
-    console.warn('%c⚙️ Formspree не настроен. Замените xjgjvogn на реальный ID с formspree.io','color:#F5A825');
-    setTimeout(()=>{btn.disabled=false;btn.style.opacity='1';showSuccess();},900);
+  try{
+    const response=await fetch('https://formspree.io/f/xjgjvogn',{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload),signal:request.signal
+    });
+    if(!response.ok) throw new Error('Rejected');
+    const data=await response.json();
+    if(data.ok!==true && !data.next) throw new Error('Unconfirmed');
+    if(investorRequest!==request) return;
+    document.getElementById('mForm').style.display='none';
+    const success=document.getElementById('mSuccess');
+    document.getElementById('mSucTxt').textContent=ru?'Заявка отправлена! 🐝':'Request sent! 🐝';
+    document.getElementById('mSucSub').textContent=ru?'Мы свяжемся с вами в течение 24 часов':'We will contact you within 24 hours';
+    success.style.display='block';
+    success.focus();
+  }catch{
+    if(investorRequest!==request) return;
+    error.textContent=ru?'Отправка не подтверждена. Напишите на info@otchive.com':'Submission unconfirmed. Email info@otchive.com';
+    error.style.display='block';
+    error.focus();
+  }finally{
+    if(investorRequest===request){
+      investorRequest=null;
+      setSending(false);
+    }
   }
 }
-function showSuccess(){
-  const isRu=document.querySelector('.lb.on')&&document.querySelector('.lb.on').textContent==='RU';
-  document.getElementById('mForm').style.display='none';document.getElementById('mSuccess').style.display='block';
-  document.getElementById('mSucTxt').textContent=isRu?'Заявка отправлена! 🐝':'Request sent! 🐝';
-  document.getElementById('mSucSub').textContent=isRu?'Мы свяжемся с вами в течение 24 часов':'We will contact you within 24 hours';
-  setTimeout(()=>closeModal(),4000);
-}
-function showMError(txt){document.getElementById('mError').textContent=txt;document.getElementById('mError').style.display='block';const btn=document.getElementById('mBtn');btn.disabled=false;btn.style.opacity='1';const isRu=document.querySelector('.lb.on')&&document.querySelector('.lb.on').textContent==='RU';document.getElementById('mBtnTxt').textContent=isRu?'Отправить заявку':'Submit Request';}
 </script>
 <script src="hive-env.js" defer></script>
 </body>

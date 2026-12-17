@@ -3,17 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Terms of Service — OTCHive</title>
+<title>Draft · Terms of Service — OTCHive</title>
 <meta name="description" content="OTCHive Terms of Service — non-custodial escrow infrastructure for TON. Open Beta.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.otchive.com/terms">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600&display=swap" rel="stylesheet">
 <style>
-:root{--g1:#F5A825;--g2:#E8943A;--g3:#FFD166;--g4:#C97A10;--dk:#080502;--dk2:#0F0A04;--mt:#8A7A52;--txt:#F0E6C8;--body:#CDBF9C}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("assets/fonts/inter-latin.woff2") format("woff2");
+}
+:root{--g1:#F5A825;--g2:#E8943A;--g3:#FFD166;--g4:#C97A10;--dk:#080502;--dk2:#0F0A04;--mt:#AE9D75;--txt:#F0E6C8;--body:#CDBF9C}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--dk);color:var(--body);font-family:"Exo 2",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--dk);color:var(--body);font-family:"Inter",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:radial-gradient(60% 100% at 50% 0%,rgba(245,168,37,.06),transparent 70%);pointer-events:none;z-index:0}
 a{color:var(--g1);text-decoration:none;transition:color .2s}
 a:hover{color:var(--g3)}
@@ -21,24 +26,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--g3);outline-offset:
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;background:rgba(8,5,2,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(245,168,37,.16)}
 .brand{display:flex;align-items:center;gap:12px}
 .hex{width:22px;height:22px;flex-shrink:0;background:linear-gradient(135deg,var(--g2),var(--g3));clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);box-shadow:0 0 16px rgba(245,168,37,.4)}
-.mark{font-family:"Orbitron",sans-serif;font-weight:900;letter-spacing:3px;font-size:15px;color:var(--g1);text-shadow:0 0 20px rgba(245,168,37,.5)}
-.top a.back{font-family:"Orbitron",sans-serif;font-size:11px;letter-spacing:2px;color:var(--mt)}
+.mark{font-family:"Inter",sans-serif;font-weight:900;letter-spacing:3px;font-size:15px;color:var(--g1);text-shadow:0 0 20px rgba(245,168,37,.5)}
+.top a.back{font-family:"Inter",sans-serif;font-size:11px;letter-spacing:2px;color:var(--mt)}
 .top a.back:hover{color:var(--g1)}
 .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:54px 24px 92px}
-.eyebrow{font-family:"Orbitron",sans-serif;font-size:10px;letter-spacing:4px;color:var(--g4);text-transform:uppercase}
-h1.doc{font-family:"Orbitron",sans-serif;font-weight:700;font-size:clamp(26px,5vw,40px);color:var(--g3);text-shadow:0 0 40px rgba(255,209,102,.25);margin:10px 0 10px;line-height:1.15}
+.eyebrow{font-family:"Inter",sans-serif;font-size:10px;letter-spacing:4px;color:var(--g4);text-transform:uppercase}
+h1.doc{font-family:"Inter",sans-serif;font-weight:700;font-size:clamp(26px,5vw,40px);color:var(--g3);text-shadow:0 0 40px rgba(255,209,102,.25);margin:10px 0 10px;line-height:1.15}
 .meta{font-size:13px;color:var(--mt)}
 .callout{position:relative;margin:30px 0;padding:22px 24px;background:linear-gradient(145deg,#140d04,#0f0a03);border:1px solid rgba(245,168,37,.34);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);box-shadow:0 0 50px rgba(245,168,37,.08),inset 0 0 40px rgba(245,168,37,.03)}
-.callout .ct{font-family:"Orbitron",sans-serif;font-size:12px;letter-spacing:2px;color:var(--g1);margin-bottom:8px;text-transform:uppercase}
+.callout .ct{font-family:"Inter",sans-serif;font-size:12px;letter-spacing:2px;color:var(--g1);margin-bottom:8px;text-transform:uppercase}
 .callout p{color:var(--txt)}
 .toc{margin:28px 0 0;padding:18px 22px;background:rgba(245,168,37,.04);border:1px solid rgba(245,168,37,.14)}
-.toc .tt{font-family:"Orbitron",sans-serif;font-size:11px;letter-spacing:2px;color:var(--mt);margin-bottom:10px}
+.toc .tt{font-family:"Inter",sans-serif;font-size:11px;letter-spacing:2px;color:var(--mt);margin-bottom:10px}
 .toc ol{columns:2;column-gap:30px;margin:0;padding-left:20px;font-size:13px}
 .toc li{margin-bottom:5px}
 section.s{margin-top:38px;scroll-margin-top:88px}
-section.s h2{font-family:"Orbitron",sans-serif;font-weight:600;font-size:17px;color:var(--g3);margin-bottom:12px;display:flex;gap:12px;align-items:baseline;line-height:1.3}
+section.s h2{font-family:"Inter",sans-serif;font-weight:600;font-size:17px;color:var(--g3);margin-bottom:12px;display:flex;gap:12px;align-items:baseline;line-height:1.3}
 section.s h2 .n{font-size:13px;color:var(--g4);font-weight:700;flex-shrink:0}
-section.s h3{font-family:"Orbitron",sans-serif;font-weight:400;font-size:13px;color:var(--g1);margin:18px 0 8px;letter-spacing:.5px}
+section.s h3{font-family:"Inter",sans-serif;font-weight:400;font-size:13px;color:var(--g1);margin:18px 0 8px;letter-spacing:.5px}
 section.s p{margin:0 0 12px}
 section.s ul{margin:0 0 12px;list-style:none}
 section.s li{position:relative;padding-left:22px;margin-bottom:8px}
@@ -46,10 +51,16 @@ section.s li::before{content:"";position:absolute;left:2px;top:11px;width:7px;he
 strong{color:var(--txt);font-weight:600}
 .lead{font-size:16px;color:var(--txt)}
 footer{position:relative;z-index:1;border-top:1px solid rgba(245,168,37,.16);padding:34px 24px;text-align:center;color:var(--mt);font-size:12px}
-footer .fl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;font-family:"Orbitron",sans-serif;font-size:11px;letter-spacing:1px}
+footer .fl{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;font-family:"Inter",sans-serif;font-size:11px;letter-spacing:1px}
 footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
 @media(max-width:600px){.wrap{padding:40px 18px 70px}.top{padding:13px 16px}.toc ol{columns:1}}
+main p a, section.s li a {
+  text-decoration: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .18em;
+}
+a:focus-visible { outline: 2px solid #ffdc94; outline-offset: 3px }
 </style>
 </head>
 <body>
@@ -59,16 +70,16 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">Legal</p>
+  <p class="eyebrow">Open Beta · Draft</p>
   <h1 class="doc">Terms of Service</h1>
-  <p class="meta">Effective date: <strong>[EFFECTIVE DATE]</strong> · Version 1.0 · Open Beta</p>
+  <p class="meta" role="note"><strong>Draft under review.</strong> Confirmation of the operator, effective date and governing jurisdiction is pending. This draft has no approved effective date.</p>
 
   <div class="callout" role="note">
     <div class="ct">Non-custodial — read first</div>
-    <p>OTCHive never takes custody of your funds. Escrowed value is held by a smart contract on the TON blockchain, controlled by the contract's own rules — not by OTCHive. We cannot move, freeze, or seize your funds; our only on-chain power is to resolve a dispute or trigger a deadline refund as the platform address. You control your wallet and your keys. On-chain transactions are final and irreversible.</p>
+    <p>You control your wallet and keys. A funded TON contract holds the escrow balance. Its code sets the client’s rights and the platform’s powers, including dispute resolution. Read the <a href="#escrow">version-specific rules</a> before signing.</p>
   </div>
 
-  <p class="lead">These Terms of Service ("Terms") govern your use of OTCHive — a non-custodial escrow service for the TON blockchain, delivered as a Telegram Mini App and related websites and bots (the "Service"), operated by [LEGAL ENTITY NAME] ("OTCHive", "we", "us"). By using the Service you agree to these Terms. If you do not agree, do not use the Service.</p>
+  <p class="lead">These draft Terms of Service ("Terms") describe OTCHive — a non-custodial escrow service for the TON blockchain, delivered as a Telegram Mini App and related websites and bots (the "Service"). The operator is referred to as “we” or “us” in this draft.</p>
 
   <nav class="toc" aria-label="Contents">
     <div class="tt">Contents</div>
@@ -113,21 +124,22 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 
   <section class="s" id="escrow">
     <h2><span class="n">4</span> How escrow works</h2>
-    <p>Each deal is its own smart contract on TON. The lifecycle is enforced on-chain:</p>
+    <p><strong>Technical notes · v1.2 · draft.</strong> These notes describe the reviewed v1.2 contract code. Older contracts may behave differently. Confirm the contract version for your deal or milestone before relying on these rules.</p>
     <ul>
-      <li><strong>Funding.</strong> The client deploys and funds the contract from their own wallet with the agreed amount (shown as GRAM on TON at the payment step).</li>
+      <li><strong>Funding.</strong> The client deploys and funds the contract from their own wallet with the agreed amount.</li>
       <li><strong>Delivery.</strong> The executor marks work started, then submits the work on-chain.</li>
-      <li><strong>Acceptance.</strong> Only after work is submitted can the client accept. On acceptance the contract pays the executor the amount minus the platform commission, sends the commission to the platform address, and returns any remainder to the client.</li>
+      <li><strong>Acceptance.</strong> Only the client can use AcceptWork, and only while submitted work is awaiting acceptance. On acceptance the contract pays the executor the amount minus the platform commission, sends the commission to the platform address, and returns any remainder to the client.</li>
       <li><strong>Revision.</strong> The client may request a limited number of revisions before accepting.</li>
-      <li><strong>Refund.</strong> If no accepted work exists, funds can be returned to the client after the deadline (or by the platform).</li>
-      <li><strong>Dispute.</strong> Either party may open a dispute; the platform then resolves it on-chain in favour of the client, the executor, or a split.</li>
+      <li><strong>Client refund.</strong> The client can request a deadline refund only after the deadline has passed and only if the executor has never submitted work on-chain. The first SubmitWork prevents this unilateral refund, even after a revision request.</li>
+      <li><strong>Platform refund.</strong> For the platform address, RefundAfterDeadline has no deadline or first-submission restriction. For both roles, the contract must be funded, unpaid and in the locked, in-progress or revision state. The refund goes to the client.</li>
+      <li><strong>Resolution.</strong> Either party can raise a dispute under the contract’s rules. Only the platform address can send ResolveDispute. It can select the client, the executor or a split. The code permits this for funded, unpaid deals in the disputed, locked, in-progress, work-submitted or revision states.</li>
     </ul>
     <p>For jobs split into milestones, each milestone is its own funded contract and is accepted independently.</p>
   </section>
 
   <section class="s" id="custody">
     <h2><span class="n">5</span> Non-custodial funds</h2>
-    <p><strong>OTCHive is non-custodial. We never hold a balance of your funds.</strong> Escrowed value sits in the per-deal smart contract until the contract's rules release it. OTCHive cannot withdraw your funds to itself, cannot reverse a completed on-chain payment, and cannot pay an executor on your behalf outside the contract. Our only on-chain abilities are to send a dispute resolution or a deadline refund instruction as the platform address. Because settlement is on-chain, <strong>transactions are irreversible</strong> — confirm every detail before you sign.</p>
+    <p>Escrow sits in the per-deal smart contract. The platform has the powers described in <a href="#escrow">section 4</a>. Only after completion, resolution, cancellation or expiry can the platform use WithdrawDust to transfer the remaining contract balance to the platform address. A contract status alone does not establish that a recipient received a transfer. Check the on-chain payment record. Completed on-chain transfers cannot be reversed.</p>
   </section>
 
   <section class="s" id="fees">
@@ -137,7 +149,9 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 
   <section class="s" id="premium">
     <h2><span class="n">7</span> Premium &amp; Boost</h2>
-    <p><strong>Premium</strong> is an optional paid subscription that lowers your commission tier and unlocks additional features. <strong>Boost</strong> is an optional paid promotion that increases a listing's visibility for a limited period. Prices are shown in the Service at the point of purchase and may be paid in GRAM on TON or, where offered, with Hive Points. Paid features are consumed when activated and, given their digital and on-chain nature, are generally non-refundable except where required by law.</p>
+    <p><strong>Premium</strong> is an optional subscription with a reduced commission tier. Daily order and bid limits depend on the service settings. <strong>Boost</strong> is an optional promotion that temporarily increases a listing’s visibility.</p>
+    <p>Paid digital features sold inside Telegram must use <a href="https://core.telegram.org/bots/payments-stars" rel="noopener noreferrer">Telegram Stars</a>. Check the price, duration and availability in the Mini App before buying. This page does not offer a purchase. If the Stars checkout is unavailable, do not send cryptocurrency to activate these features.</p>
+    <p>Payments for digital features are separate from TON escrow between a client and an executor. For questions about an in-app purchase, <a href="https://t.me/OTCHiveSupport_Bot" rel="noopener noreferrer">contact support</a>.</p>
   </section>
 
   <section class="s" id="points">
@@ -206,7 +220,7 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
 
   <section class="s" id="law">
     <h2><span class="n">19</span> Governing law</h2>
-    <p>These Terms are governed by the laws of <strong>[JURISDICTION]</strong>, without regard to conflict-of-laws rules. The parties submit to the exclusive jurisdiction of the courts of [JURISDICTION], except where mandatory consumer-protection law gives you the right to bring proceedings elsewhere.</p>
+    <p>The governing law and forum for disputes remain subject to review. This draft does not identify a jurisdiction.</p>
   </section>
 
   <section class="s" id="contact">
@@ -219,13 +233,13 @@ footer .tag{font-style:italic;color:var(--g4);margin-bottom:10px}
   <p class="tag">OTCHive is not a marketplace. It is an escrow primitive for TON.</p>
   <div class="fl">
     <a href="/">Home</a>
-    <a href="/terms">Terms</a>
-    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms (draft)</a>
+    <a href="/privacy">Privacy (draft)</a>
     <a href="https://t.me/OTCHiveBot" target="_blank" rel="noopener">Telegram</a>
     <a href="mailto:info@otchive.com">Contact</a>
   </div>
-  <p>© <span id="yr"></span> [LEGAL ENTITY NAME]. All rights reserved. Non-custodial escrow infrastructure for TON.</p>
+  <p>© <span id="yr"></span> OTCHive. Non-custodial escrow infrastructure for TON.</p>
 </footer>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script defer src="/document-year.js"></script>
 </body>
 </html>
