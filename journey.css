@@ -23,7 +23,7 @@ nav .navlinks{gap:clamp(18px,2.1vw,36px)}
 .steps:after{background:#ffcf80;transform-origin:left;transform:scaleX(var(--at));transition:transform .65s;box-shadow:0 0 7px #ffbd52}
 .steps{--disc:clamp(62px,5.6vw,92px)}
 .steps button{display:grid;justify-items:center;gap:14px;position:relative;z-index:1;width:33.333%;font-size:clamp(15px,1.35vw,22px);color:#e2ddd9}
-.steps button b{display:grid;place-items:center;width:var(--disc);aspect-ratio:1;border:1px solid #73604a;border-radius:100%;background:linear-gradient(150deg,#2e2c29,#0d0e10 75%);box-shadow:0 0 0 5px #09090ac9,inset 0 0 0 5px #1a1918;font-weight:600;letter-spacing:-.05em;font-size:clamp(20px,1.8vw,34px);transition:box-shadow .45s}
+.steps button b{display:grid;place-items:center;width:var(--disc);aspect-ratio:1;border:1px solid #b79767;border-radius:100%;background:linear-gradient(150deg,#2e2c29,#0d0e10 75%);box-shadow:0 0 0 5px #09090ac9,inset 0 0 0 5px #1a1918;font-weight:600;letter-spacing:-.05em;font-size:clamp(20px,1.8vw,34px);transition:box-shadow .45s}
 .steps [aria-pressed=true] b{color:#2c1602;background:linear-gradient(165deg,#fff1bc,#e8a653 74%,#af6518);border-color:#ffdfa8;box-shadow:0 0 0 6px #201914,0 0 0 7px #e7ae5999,0 0 70px #ffb6435c}
 .steps button.lit b{box-shadow:0 0 0 6px #201914,0 0 0 7px #ffdb9d,0 0 62px #ffb64388}
 .explain{text-align:center;margin:clamp(20px,4svh,46px) auto 0;min-height:110px;max-width:610px}
@@ -42,7 +42,7 @@ nav .navlinks{gap:clamp(18px,2.1vw,36px)}
 .ranks{gap:6px;max-width:465px;width:100%;padding:5px;border-radius:22px;border:1px solid #ffffff20;background:#111114ee}
 .ranks button{width:25%;border-radius:16px;border:1px solid transparent;line-height:1.32;padding:10px 0}
 .ranks small{display:block;color:#b9b6ad;margin-top:4px;font-size:12px}
-.ranks [aria-pressed=true],.price-tabs [aria-pressed=true]{background:#ffbf5517;border-color:#ffc36478}
+.ranks [aria-pressed=true],.price-tabs [aria-pressed=true]{background:#ffbf5517;border-color:#dea959}
 #fees h2{font-size:clamp(32px,3.8vw,68px);text-wrap:initial}
 .ticket,.people{margin-top:8svh;position:relative}
 .ticket{background:var(--glass);border-radius:28px;box-shadow:0 25px 55px #0009,inset 0 1px #ffffff18;overflow:hidden;border:1px solid #cda86d66;transition:border-color .4s}
@@ -76,6 +76,7 @@ nav .navlinks{gap:clamp(18px,2.1vw,36px)}
 .bubbles p{margin-top:6px}
 .people{display:grid;gap:0;padding:4px clamp(18px,2.2vw,40px);border:1px solid #dcc59847;border-radius:25px;background:var(--glass);box-shadow:0 16px 40px #0007;overflow:hidden;transition:border-color .4s}
 .people a{position:relative;display:flex;gap:21px;align-items:center;min-height:clamp(83px,11svh,130px);letter-spacing:-.028em;font-size:clamp(18px,1.47vw,26px);font-weight:570;transition:color .26s}
+.people a:focus-visible{outline-offset:-2px}
 .people a+a{border-top:1px solid #ffffff1f}
 .initial{display:grid;place-items:center;border:1px solid #dcb27763;color:#ffcd83;background:linear-gradient(145deg,#60462260,#211c15);width:53px;aspect-ratio:1;font-size:17px;border-radius:18px}
 .people small{display:block;font-weight:410;color:var(--soft);font-size:clamp(14px,1vw,18px);letter-spacing:-.015em}

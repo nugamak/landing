@@ -6,12 +6,9 @@
    ========================================================================== */
 
 :root{
-  /* --ml was used 15 times and never defined, so every muted caption fell back
-     to inherited body colour. The type hierarchy had collapsed into one flat
-     register of light. Both tones measured against the page ink #080502:
-     --mt 6.9:1, --ml 5.2:1 — past WCAG AA for normal text. */
-  --mt:#A89468;
-  --ml:#8E8060;
+  /* Muted copy is also used over moving footage and frosted cards. */
+  --mt:#CFBD96;
+  --ml:#BBAA85;
 
   /* Motion: exponential ease-out only, no bounce. */
   --e-out:cubic-bezier(.22,1,.36,1);
@@ -32,9 +29,13 @@ html{color-scheme:dark;}
   outline-offset:3px;
   border-radius:2px;
 }
-#iModal input:focus-visible,#iModal select:focus-visible,#iModal textarea:focus-visible{
-  outline:2px solid var(--g3); outline-offset:2px;
+/* Override inline focus/blur colours and outline:none on the legacy form. */
+#iModal :is(input,select,textarea){border-color:#ab8c58 !important;}
+#iModal :is(input,select,textarea):focus-visible{
+  outline:2px solid var(--g3) !important; outline-offset:3px;
 }
+#iModal #mPrivNote :is(span,a){color:#ffd48d !important;}
+#iModal #mPrivNote a{text-decoration:underline; text-underline-offset:.18em;}
 .skip-link{
   position:absolute; left:16px; top:-64px; z-index:1000;
   padding:12px 20px; background:var(--g1); color:#0A0703;
@@ -190,7 +191,7 @@ footer{padding-bottom:max(28px, env(safe-area-inset-bottom));}
     scroll-behavior:auto !important;
   }
   .btn-gold{background-position:0 50% !important;}
-  .scroll-ind,.bdot,.garr{animation:none !important; opacity:.75;}
+  .scroll-ind,.bdot,.garr{animation:none !important;}
 }
 
 /* Remaining transition:all declarations, made explicit. */
@@ -432,34 +433,26 @@ section.z1:not(#features):not(#screens):not(#how):not(#deck):not(#team):not(#cta
   .hero-left .hsub{max-width:56ch;}
 }
 
-/* ── section intros ─────────────────────────────────────────────────────
-   The gold pass made the wall bright enough that small type sitting directly
-   on it lost contrast — headings survived on size and weight, the supporting
-   lines did not. Cards already carry their own backing; these centred intro
-   blocks had none. A soft well rather than a black box, so the hive stays
-   visible around the words. */
-section .wrap > .rv:first-child{position:relative;}
-section .wrap > .rv:first-child::before{
-  content:""; position:absolute; z-index:-1;
-  left:50%; top:50%; transform:translate(-50%,-50%);
-  /* Capped against the viewport (118% gave the document a horizontal
-     scrollbar at 768) and faded out well before its own edge, otherwise the
-     falloff is clipped and the box reads as a dark rectangle. */
-  width:min(920px, 92vw); height:calc(100% + 120px);
-  background:radial-gradient(46% 46% at 50% 50%,
-    rgba(8,5,2,.88) 0%, rgba(8,5,2,.52) 46%, rgba(8,5,2,0) 74%);
-  pointer-events:none;
+/* Keep local contrast over the moving highlights without dimming the entire film. */
+section .wrap > .rv:first-child, .phone-cap, #screens .wrap > .rv:last-child, #cta .ctameta {
+  position:relative; isolation:isolate;
 }
-@media(max-width:900px){
-  /* the environment layer already darkens hard here; a second scrim only
-     produced a visible box */
-  section .wrap > .rv:first-child::before{display:none;}
+section .wrap > .rv:first-child::before, .phone-cap::before,
+#screens .wrap > .rv:last-child::before, #cta .ctameta::before {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  left:50%; top:-16px; bottom:-16px; transform:translateX(-50%);
+  width:min(940px, calc(100% + 32px)); background:#080502a8; filter:blur(16px);
 }
-/* These carry inline color:var(--ml), which beats a class rule. At 12px over
-   a lit plate that measured 4.6:1 — passing, but only just. */
-section .wrap p.trsub,
-section .wrap p.sdsc,
-#cta p.ctas{color:var(--txt) !important; opacity:.86;}
+.stpbl{background:#0b0804bf;}
+#how [data-k="escn"]{background:#171007ec !important;}
+#cta::before{background:radial-gradient(closest-side,#0b0704c9 20%,transparent 100%);}
+#cta .ctameta a,.phone-tag,.stpig{color:#ffd184;}
+/* Keep the cue readable throughout its animation. */
+.scroll-ind{opacity:1 !important;}
+.scw,.phone-cap p,section .wrap p[data-k="trsub"],section .wrap p.sdsc,
+#cta p.ctas,#cta .ctameta{color:#fff3dc !important; opacity:1;}
+#deckPrev,#deckNext{background:#251a0e !important;}
+#cta .ctameta a{text-decoration:underline; text-underline-offset:.18em;}
 
 /* ── HIVE environment ───────────────────────────────────────────────────
    The video is the world the page sits inside. It stays below the cell
@@ -492,14 +485,7 @@ section .wrap p.sdsc,
 }
 
 
-/* Readability: the plate is busier than the canvas wall was, so the content
-   column keeps a well of shadow under it. Not a flat black sheet — the hive
-   stays visible everywhere the words are not. */
-/* Measured: the video changes by 47 units per pixel across a full scroll, but
-   the first version of this scrim let only 3.2 of that reach the screen — it
-   was eating 93% of the motion and the environment read as static black.
-   Darkening is now concentrated where type actually sits (the top bar, the
-   centre column, the footer) and released everywhere else. */
+/* Attenuate highlights near the fixed navigation on both video cuts and posters. */
 #hiveEnv::after{
   content:""; position:absolute; inset:0;
   background:
@@ -509,12 +495,10 @@ section .wrap p.sdsc,
                                         rgba(6,4,3,.30) 58%, rgba(6,4,3,0) 100%);
 }
 @media(max-width:900px){
-  /* the phone shows the poster, not the video, so this only has to protect
-     type over a still image */
   #hiveEnv::after{
     background:
-      linear-gradient(180deg, rgba(6,4,3,.88) 0%, rgba(6,4,3,.38) 14%,
-                              rgba(6,4,3,.38) 86%, rgba(6,4,3,.90) 100%),
+      linear-gradient(180deg, rgba(6,4,3,.88) 0%, rgba(6,4,3,.5) 14%,
+                              rgba(6,4,3,.5) 86%, rgba(6,4,3,.90) 100%),
       radial-gradient(70% 60% at 50% 50%, rgba(6,4,3,.52) 0%, rgba(6,4,3,.20) 100%);
   }
 }
