@@ -422,6 +422,12 @@ large.addEventListener('close',()=>{
 $('.honey-investor').addEventListener('keydown',e=>{
  if(e.key===' '){e.preventDefault();if(!e.repeat)e.currentTarget.click()}
 });
+$('#openNotice').onclick=()=>{
+ stop(false);
+ const notice=$('#notice');
+ notice.showModal();
+ notice.scrollTop=0
+};
 for(const el of all('dialog')){
  el.querySelector('.close').onclick=()=>el.close();
  el.addEventListener('click',e=>{

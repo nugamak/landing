@@ -231,3 +231,22 @@ main :is(a,button):focus-visible {
   #cta .ctabs { gap: 6px }
   #cta .contact { margin-top: 5px }
 }
+
+/* Financial and privacy information is reachable without opening Telegram. */
+.legal #openNotice { color:inherit; font:inherit; background:none; border:0; padding:7px 0; cursor:pointer }
+.legal #openNotice:hover { color:var(--a) }
+#notice {
+ width:min(94vw,490px);
+ max-height:calc(100dvh - 28px);
+ overflow:auto;
+ overscroll-behavior:contain;
+ padding:26px clamp(18px,5vw,32px);
+ text-align:left
+}
+#notice .close { position:absolute; right:14px; top:14px }
+#notice h2 { font-size:23px; padding-right:40px; margin:0 0 22px; letter-spacing:-.02em }
+#notice h3 { font-size:16px; color:#ffcd86; margin:16px 0 6px }
+#notice p { margin:8px 0; font-size:15px; line-height:1.5; color:#e7dfd3 }
+#notice div { display:flex; flex-wrap:wrap; gap:0 18px }
+#notice a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; color:#ffcd86; text-decoration:underline; text-underline-offset:3px }
+#notice :focus-visible, #openNotice:focus-visible { outline:2px solid #ffe1ac; outline-offset:3px }
